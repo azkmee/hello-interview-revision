@@ -1,0 +1,40 @@
+{
+  "id": "btree-index",
+  "topic": "Database Indexing",
+  "title": "B-tree index",
+  "order": 1,
+  "added": "2026-12-03",
+  "points": [
+    "The B-tree is the default index type in most relational databases.",
+    "A write first walks the tree to find the node where the key belongs.",
+    "If that node is already full, it splits into two and a key is pushed up to update the parent.",
+    "Keys are kept in sorted order, so it supports exact matches, range queries and sorting."
+  ],
+  "trade": "The sensible default. Versus an LSM tree: better suited to read-heavy or mixed work, while LSM handles very high write rates. Versus a hash index: handles ranges and sorting, not only exact matches.",
+  "test": "An insert lands in a B-tree node that is already full. What happens, and can it affect more than the parent?",
+  "answer": "The node splits and a key moves up to the parent. If the parent is also full it splits too, possibly all the way to the root.",
+  "questions": [
+    {
+      "question": "What happens when a key must go into a full B-tree node?",
+      "options": [
+        "The key waits in a memtable",
+        "The node splits and the parent is updated",
+        "The oldest key is evicted",
+        "The whole index is rebuilt"
+      ],
+      "correct": 1,
+      "explanation": "A split keeps the tree balanced. A memtable belongs to LSM trees."
+    },
+    {
+      "question": "A query lists orders between two dates, sorted by date. Which index fits best?",
+      "options": [
+        "Hash index",
+        "B-tree index",
+        "No index can help",
+        "A bloom filter"
+      ],
+      "correct": 1,
+      "explanation": "B-tree keys are sorted, so a range is one ordered walk. A hash index has no order."
+    }
+  ]
+}

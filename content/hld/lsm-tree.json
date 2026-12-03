@@ -1,0 +1,52 @@
+{
+  "id": "lsm-tree",
+  "topic": "Database Indexing",
+  "title": "LSM tree",
+  "order": 2,
+  "added": "2026-12-03",
+  "points": [
+    "An LSM tree suits write-heavy workloads, on the order of 100k writes per second.",
+    "A write goes to a write-ahead log (WAL) on disk for crash recovery and to a memtable in RAM.",
+    "When the memtable reaches a threshold, it is flushed to disk as a sorted file (SSTable), and the WAL entries it covered can be cleared.",
+    "Reads are slower because the data may be in the memtable or in any of several SSTables.",
+    "A bloom filter says a key is definitely not or possibly in an SSTable, and an index locates it within the file."
+  ],
+  "trade": "Use for logging, telemetry, streaming events and audit logs; Cassandra uses it, including at Netflix. Versus a B-tree: cheaper writes, costlier reads. SSTables are also merged in the background (compaction) to limit how many a read must check.",
+  "test": "The server crashes before the memtable is flushed. Is the data lost, and why is reading older data slower than in a B-tree?",
+  "answer": "No: the memtable is rebuilt by replaying the WAL. A read may have to check the memtable and then several SSTables.",
+  "questions": [
+    {
+      "question": "What is the WAL for in an LSM tree?",
+      "options": [
+        "Speeding up range reads",
+        "Recovering the memtable after a crash",
+        "Merging SSTables",
+        "Removing duplicate keys from RAM"
+      ],
+      "correct": 1,
+      "explanation": "The memtable is in RAM and would be lost; the log on disk lets it be replayed."
+    },
+    {
+      "question": "What can a bloom filter tell you about a key and an SSTable?",
+      "options": [
+        "Exactly where the key is",
+        "It is definitely there or possibly not",
+        "It is definitely not there or possibly there",
+        "How many versions exist"
+      ],
+      "correct": 2,
+      "explanation": "False positives are possible but false negatives are not, so a 'no' safely skips the file."
+    },
+    {
+      "question": "Which workload favours an LSM tree?",
+      "options": [
+        "Telemetry ingest with rare reads",
+        "A product catalog read constantly, rarely changed",
+        "A small settings table",
+        "A report that is mostly range reads"
+      ],
+      "correct": 0,
+      "explanation": "LSM trades read speed for write throughput."
+    }
+  ]
+}

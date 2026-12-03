@@ -1,0 +1,40 @@
+{
+  "id": "hash-index",
+  "topic": "Database Indexing",
+  "title": "Hash index",
+  "order": 3,
+  "added": "2026-12-03",
+  "points": [
+    "A hash index gives O(1) average lookup for an exact key.",
+    "It cannot help with sorting or range queries.",
+    "It fits exact, non-fuzzy matches such as looking up an email address.",
+    "Redis finds keys with a hash table, with all data held in memory."
+  ],
+  "trade": "Use only when every lookup is an exact match. Versus a B-tree (the MySQL InnoDB default): the B-tree also handles ranges and sorting, so it is usually the safer choice.",
+  "test": "A users table is looked up by exact email, and a new feature lists users who signed up last week. Does a hash index cover both?",
+  "answer": "Only the email lookup. The date range needs an ordered index such as a B-tree.",
+  "questions": [
+    {
+      "question": "Which query can a hash index serve well?",
+      "options": [
+        "Users with age over 30",
+        "Users ordered by name",
+        "The user whose email equals a given value",
+        "Emails starting with 'a'"
+      ],
+      "correct": 2,
+      "explanation": "Hashing works only on the whole exact key. The others need order."
+    },
+    {
+      "question": "Why is a hash index useless for range queries?",
+      "options": [
+        "It is stored only on disk",
+        "Hashing does not preserve key order",
+        "It can hold only one key",
+        "It needs a WAL first"
+      ],
+      "correct": 1,
+      "explanation": "Neighbouring keys hash to unrelated places."
+    }
+  ]
+}
