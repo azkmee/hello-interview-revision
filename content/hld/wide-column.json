@@ -1,0 +1,40 @@
+{
+  "id": "wide-column",
+  "topic": "Data Modeling",
+  "title": "Wide-column databases",
+  "order": 1,
+  "added": "2026-12-03",
+  "points": [
+    "A wide-column database organises data by a row key.",
+    "One row key can group many entries; in Cassandra terms, a partition key holds multiple rows.",
+    "It is optimized for massive write-heavy workloads.",
+    "It is a good fit for time-series data."
+  ],
+  "trade": "Consider it when write volume is very high or data arrives as a time series. Cassandra is an example of this kind of database. For modest write loads without that shape, it may not be worth choosing.",
+  "test": "Thousands of sensors each send a reading every second. Why might a wide-column database fit, and what could serve as the key?",
+  "answer": "The workload is write-heavy time-series data, which these databases are optimized for. The sensor id could be the key, grouping that sensor's readings under it.",
+  "questions": [
+    {
+      "question": "Which workload is the best fit for a wide-column database?",
+      "options": [
+        "A small admin panel edited a few times a day",
+        "A constant high-volume stream of timestamped device metrics",
+        "Peer-to-peer video between two browsers",
+        "A static list of country codes"
+      ],
+      "correct": 1,
+      "explanation": "Massive write-heavy, time-series data is what it is optimized for. The others have little write volume or are not storage problems."
+    },
+    {
+      "question": "You store chat events in Cassandra with the conversation id as partition key. What does one key hold?",
+      "options": [
+        "Exactly one event",
+        "Many rows, one per event",
+        "Only the latest event",
+        "Events from all conversations"
+      ],
+      "correct": 1,
+      "explanation": "A partition key groups multiple rows. It is not limited to a single record, and other conversations have their own keys."
+    }
+  ]
+}
