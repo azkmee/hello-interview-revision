@@ -1,0 +1,39 @@
+{
+  "id": "l4-l7",
+  "topic": "Load Balancing",
+  "order": 3,
+  "title": "L4 vs L7 load balancers",
+  "added": "2026-12-03",
+  "points": [
+    "An L4 load balancer works at the transport layer (TCP/UDP) and routes on IP addresses and ports.",
+    "L4 does not look at the content, so it has no application data and is fast and efficient.",
+    "An L7 load balancer can read the actual content and use it to make routing decisions."
+  ],
+  "trade": "Use L4 for speed when IP and port are enough. Use L7 when routing depends on the request itself, at the cost of more inspection work.",
+  "test": "You want /video requests on one fleet and /api requests on another. Which load balancer, and why not the other?",
+  "answer": "L7, because it can read the path. L4 only sees IPs and ports.",
+  "questions": [
+    {
+      "question": "Requests must be routed by URL path. Which do you need?",
+      "options": [
+        "L4",
+        "L7",
+        "DNS",
+        "STUN"
+      ],
+      "correct": 1,
+      "explanation": "Only L7 reads application content."
+    },
+    {
+      "question": "Why is an L4 load balancer faster?",
+      "options": [
+        "It caches responses",
+        "It does minimal packet inspection",
+        "It uses Protocol Buffers",
+        "It lets clients choose the server"
+      ],
+      "correct": 1,
+      "explanation": "It routes on IP and port without reading content."
+    }
+  ]
+}

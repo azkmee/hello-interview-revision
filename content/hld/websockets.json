@@ -1,0 +1,39 @@
+{
+  "id": "websockets",
+  "topic": "Real-time Communication",
+  "order": 2,
+  "title": "WebSockets",
+  "added": "2026-12-03",
+  "points": [
+    "WebSockets give real-time, two-way communication between client and server.",
+    "The client first opens a TCP connection, then sends an HTTP request asking to upgrade to the WebSocket protocol.",
+    "After the upgrade, either side can send messages at any time on the same connection."
+  ],
+  "trade": "Use when both sides send in real time, such as chat. If only the server pushes, SSE is enough. Unlike WebRTC, traffic goes through your server rather than peer to peer.",
+  "test": "You are building a chat app. Why WebSockets rather than SSE?",
+  "answer": "Chat needs both sides to send in real time. SSE only streams from server to client.",
+  "questions": [
+    {
+      "question": "How is a WebSocket connection set up?",
+      "options": [
+        "UDP packets sent through a STUN server",
+        "A TCP connection, then an HTTP upgrade to the WebSocket protocol",
+        "A DNS lookup that returns a socket",
+        "One HTTP response per message"
+      ],
+      "correct": 1,
+      "explanation": "It starts as TCP plus HTTP and is upgraded. STUN belongs to WebRTC."
+    },
+    {
+      "question": "Which feature most clearly calls for WebSockets over SSE?",
+      "options": [
+        "A news ticker",
+        "A build log streamed to a page",
+        "Collaborative editing where users and server both send often",
+        "A one-time file download"
+      ],
+      "correct": 2,
+      "explanation": "Frequent traffic in both directions needs a bidirectional channel. The log and ticker are one-way."
+    }
+  ]
+}

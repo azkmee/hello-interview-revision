@@ -1,0 +1,39 @@
+{
+  "id": "idempotency",
+  "topic": "API Design",
+  "order": 1,
+  "title": "Idempotency",
+  "added": "2026-12-03",
+  "points": [
+    "An API call is idempotent if making it several times has the same result as making it once.",
+    "It is about the effect on the system, so repeating the call does not apply the change again.",
+    "This makes it safe to retry a request when you do not know whether it succeeded."
+  ],
+  "trade": "Matters wherever calls can be retried, such as payments. Reads and 'set to value X' are naturally idempotent; 'add X' or 'create' are not without extra protection such as an idempotency key.",
+  "test": "A payment request times out and the client retries. How do you avoid charging twice?",
+  "answer": "Make the call idempotent, for example with an idempotency key the server records, so a repeat returns the earlier outcome without charging again.",
+  "questions": [
+    {
+      "question": "Which operation is naturally idempotent?",
+      "options": [
+        "Add 10 to the balance",
+        "Create a new order",
+        "Set the status to 'shipped'",
+        "Append a line to a log"
+      ],
+      "correct": 2,
+      "explanation": "Setting a value twice leaves the same state. The others change state on every call."
+    },
+    {
+      "question": "Why does idempotency matter for retries?",
+      "options": [
+        "It makes requests faster",
+        "A repeated request does not apply the effect again",
+        "It guarantees the first request succeeds",
+        "It keeps requests in order"
+      ],
+      "correct": 1,
+      "explanation": "It makes repeating safe; it does not guarantee success or ordering."
+    }
+  ]
+}

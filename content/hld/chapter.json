@@ -1,0 +1,11 @@
+{
+  "id": "hld",
+  "title": "System Design",
+  "topics": [
+    "Transport",
+    "API Styles",
+    "Real-time Communication",
+    "Load Balancing",
+    "API Design"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "client-lb",
+  "topic": "Load Balancing",
+  "order": 2,
+  "title": "Client-side load balancing",
+  "added": "2026-12-03",
+  "points": [
+    "In client-side load balancing the client decides which server to call.",
+    "It fits a small number of clients that you control, such as a Redis Cluster client or gRPC client-side load balancing.",
+    "It also fits very many clients that can tolerate slow updates, as with DNS.",
+    "DNS can return backup addresses to try if one is unavailable."
+  ],
+  "trade": "Use when you control the clients or can tolerate stale routing. If the server list must change quickly for clients you do not control, put a load balancer in front.",
+  "test": "Why is client-side balancing fine for internal gRPC calls and for DNS, but awkward for a public client that must react to server changes within seconds?",
+  "answer": "Internal clients are few and controlled. DNS serves many clients but updates slowly. Fast reaction for uncontrolled clients is better done by a load balancer.",
+  "questions": [
+    {
+      "question": "Which is the best fit for client-side load balancing?",
+      "options": [
+        "A few internal services you control, using gRPC",
+        "Many public clients needing instant failover",
+        "Routing by URL path for browsers",
+        "Peer-to-peer video"
+      ],
+      "correct": 0,
+      "explanation": "Controlled clients can hold the server list and be updated."
+    },
+    {
+      "question": "What is the main drawback of DNS-based balancing?",
+      "options": [
+        "Clients cannot get more than one address",
+        "Changes reach clients slowly",
+        "It inspects request content",
+        "It only works for Redis"
+      ],
+      "correct": 1,
+      "explanation": "Updates propagate slowly. DNS can return several addresses."
+    }
+  ]
+}

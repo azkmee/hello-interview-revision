@@ -1,0 +1,39 @@
+{
+  "id": "sse",
+  "topic": "Real-time Communication",
+  "order": 1,
+  "title": "Server-Sent Events (SSE)",
+  "added": "2026-12-03",
+  "points": [
+    "SSE lets a server stream many messages over time within a single response.",
+    "It is used for real-time updates.",
+    "It is one-way: only the server sends over the stream."
+  ],
+  "trade": "Use when only the server needs to push, such as live updates. If the client must also send continuously in real time, use WebSockets.",
+  "test": "A dashboard shows live order status and users never send anything back on that channel. SSE or WebSockets?",
+  "answer": "SSE: the flow is server to client only, so one long streaming response is enough.",
+  "questions": [
+    {
+      "question": "A page needs a live feed of scores pushed by the server. Which is the simplest fit?",
+      "options": [
+        "WebRTC",
+        "WebSockets",
+        "Server-sent events",
+        "gRPC between browsers"
+      ],
+      "correct": 2,
+      "explanation": "The data flows one way. WebSockets would work but adds two-way communication you do not need."
+    },
+    {
+      "question": "What separates SSE from WebSockets?",
+      "options": [
+        "SSE is one-way, WebSockets are bidirectional",
+        "SSE is peer-to-peer, WebSockets are not",
+        "SSE sends only one message",
+        "WebSockets cannot do real time"
+      ],
+      "correct": 0,
+      "explanation": "SSE streams server to client. It sends many messages, not one."
+    }
+  ]
+}

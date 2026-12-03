@@ -1,0 +1,39 @@
+{
+  "id": "graphql",
+  "topic": "API Styles",
+  "order": 1,
+  "title": "GraphQL",
+  "added": "2026-12-03",
+  "points": [
+    "GraphQL lets each client ask for the shape of data it needs.",
+    "It solves different platforms needing different responses without creating a separate endpoint for each.",
+    "It suits quick UI iteration, because the UI can change what it fetches."
+  ],
+  "trade": "Use when several platforms need different data or the UI changes often. Compare with gRPC, which is mainly for internal service-to-service calls with a fixed schema.",
+  "test": "Web and mobile need different fields of the same product page, and the designs change weekly. What do you propose and why?",
+  "answer": "GraphQL: each client selects its own fields, so you avoid a separate endpoint per platform and the UI can iterate without new endpoints.",
+  "questions": [
+    {
+      "question": "Mobile needs 4 fields and web needs 20 of the same resource. Which choice avoids per-platform endpoints?",
+      "options": [
+        "gRPC",
+        "Server-sent events",
+        "GraphQL",
+        "An L4 load balancer"
+      ],
+      "correct": 2,
+      "explanation": "GraphQL lets the client choose fields. gRPC returns the message defined in the schema."
+    },
+    {
+      "question": "Where does GraphQL give the most benefit?",
+      "options": [
+        "UI-facing APIs that change often across platforms",
+        "Binary calls between internal services",
+        "Peer-to-peer video between browsers",
+        "One-way price updates from a server"
+      ],
+      "correct": 0,
+      "explanation": "Its strength is flexible responses for clients. Internal binary calls are gRPC's territory."
+    }
+  ]
+}

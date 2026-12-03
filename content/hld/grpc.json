@@ -1,0 +1,40 @@
+{
+  "id": "grpc",
+  "topic": "API Styles",
+  "order": 2,
+  "title": "gRPC and Protocol Buffers",
+  "added": "2026-12-03",
+  "points": [
+    "gRPC is usually used for internal service-to-service calls.",
+    "It encodes data in binary instead of JSON text.",
+    "Protocol Buffers define the request and response fields, keeping both sides in agreement.",
+    "The binary encoding takes less space and less CPU than JSON."
+  ],
+  "trade": "Use for internal calls where efficiency matters. Versus JSON APIs: smaller and cheaper, but the payload is not human-readable. Versus GraphQL: fixed message shapes rather than client-chosen fields.",
+  "test": "Two internal services exchange millions of messages and JSON parsing shows up in CPU profiles. What do you change and what do you gain?",
+  "answer": "Move to gRPC: Protocol Buffers give a shared schema and a binary encoding that uses less space and CPU than JSON.",
+  "questions": [
+    {
+      "question": "Why does gRPC usually cost less bandwidth than a JSON API?",
+      "options": [
+        "It sends data over UDP",
+        "It encodes messages in binary using a shared schema",
+        "It lets the client pick fields",
+        "It caches every response"
+      ],
+      "correct": 1,
+      "explanation": "The binary Protocol Buffer encoding is compact. Choosing fields is a GraphQL idea."
+    },
+    {
+      "question": "Where is gRPC most commonly used?",
+      "options": [
+        "Calls between internal services",
+        "Public pages read directly by people",
+        "Browser-to-browser video",
+        "DNS lookups"
+      ],
+      "correct": 0,
+      "explanation": "gRPC is usually an internal protocol; human-readable JSON is more common at the public edge."
+    }
+  ]
+}

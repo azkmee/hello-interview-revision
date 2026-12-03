@@ -1,0 +1,52 @@
+{
+  "id": "webrtc",
+  "topic": "Real-time Communication",
+  "order": 3,
+  "title": "WebRTC",
+  "added": "2026-12-03",
+  "points": [
+    "Both clients connect to a central signaling server to learn about their peer.",
+    "Each client asks a STUN server for its own public IP address and port.",
+    "The clients exchange that connection information with each other through the signaling server.",
+    "The clients then connect peer to peer and send data directly.",
+    "A TURN server is the fallback that relays traffic when the clients cannot connect directly."
+  ],
+  "trade": "Use for direct client-to-client data such as calls. It needs supporting servers (signaling, STUN, TURN). WebSockets are simpler when traffic should go through your server.",
+  "test": "Client A is behind a home router and does not know its public address. How does B end up able to reach it?",
+  "answer": "A asks STUN for its own public IP and port, then sends that to B through the signaling server. If a direct connection still fails, TURN relays the traffic.",
+  "questions": [
+    {
+      "question": "What does a STUN server tell a client?",
+      "options": [
+        "The other client's IP address",
+        "The client's own public IP address and port",
+        "The messages it missed",
+        "Which server to load balance to"
+      ],
+      "correct": 1,
+      "explanation": "STUN reports your own public address. The peer's address arrives through the signaling server."
+    },
+    {
+      "question": "After STUN, how does Client B learn Client A's public address?",
+      "options": [
+        "B asks the STUN server for A's address",
+        "A sends it through the signaling server",
+        "B scans A's router",
+        "The TURN server broadcasts it"
+      ],
+      "correct": 1,
+      "explanation": "The signaling server passes connection information between peers. STUN only answers about the caller."
+    },
+    {
+      "question": "A direct connection between two peers fails. What is the fallback?",
+      "options": [
+        "STUN",
+        "Signaling server",
+        "TURN",
+        "DNS"
+      ],
+      "correct": 2,
+      "explanation": "TURN relays traffic. STUN only discovers addresses."
+    }
+  ]
+}

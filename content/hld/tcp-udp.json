@@ -1,0 +1,40 @@
+{
+  "id": "tcp-udp",
+  "topic": "Transport",
+  "order": 1,
+  "title": "TCP vs UDP",
+  "added": "2026-12-03",
+  "points": [
+    "TCP is connection-oriented, while UDP is connectionless.",
+    "TCP guarantees delivery and keeps order; UDP is best-effort with no ordering guarantee.",
+    "TCP has flow control and congestion control; UDP has neither.",
+    "UDP has an 8 byte header against TCP's 20-60 bytes, and is faster because it has less overhead."
+  ],
+  "trade": "Default to TCP. Pick UDP for streaming, gaming and VoIP, where low latency matters more than receiving every packet.",
+  "test": "A multiplayer game sends player positions many times a second. Which transport, and what do you give up?",
+  "answer": "UDP: a late position is useless because a newer one follows. You give up guaranteed delivery, ordering, flow control and congestion control.",
+  "questions": [
+    {
+      "question": "A bank transfer service must receive every byte, in order. Which transport fits?",
+      "options": [
+        "UDP, because its header is smaller",
+        "TCP, because it guarantees delivery and order",
+        "UDP, because it is connectionless",
+        "Either, since both preserve order"
+      ],
+      "correct": 1,
+      "explanation": "TCP guarantees delivery and ordering. UDP's smaller header does not help if data can be lost."
+    },
+    {
+      "question": "Why is UDP usually preferred for VoIP?",
+      "options": [
+        "It retransmits lost audio faster",
+        "It guarantees packets arrive in order",
+        "It has less overhead, and a lost packet matters less than delay",
+        "It controls congestion better than TCP"
+      ],
+      "correct": 2,
+      "explanation": "Voice is latency-sensitive. UDP does not retransmit or control congestion; it simply adds less delay."
+    }
+  ]
+}

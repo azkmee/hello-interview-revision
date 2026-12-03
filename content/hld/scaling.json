@@ -1,0 +1,39 @@
+{
+  "id": "scaling",
+  "topic": "Load Balancing",
+  "order": 1,
+  "title": "Vertical vs horizontal scaling",
+  "added": "2026-12-03",
+  "points": [
+    "Vertical scaling gives one machine more resources; horizontal scaling adds more machines.",
+    "Prefer vertical scaling where it is enough.",
+    "Vertical scaling avoids the complexity of load balancing across machines."
+  ],
+  "trade": "Scale vertically first for simplicity. Move to horizontal when one machine cannot grow enough or you cannot accept it being a single point of failure.",
+  "test": "A service is at 60% of one modest server and traffic is growing slowly. What do you do first, and when would you change approach?",
+  "answer": "Use a bigger machine, which avoids load balancing. Go horizontal when a single machine is no longer enough or must not be a single point of failure.",
+  "questions": [
+    {
+      "question": "What is the main reason to try vertical scaling first?",
+      "options": [
+        "It has no upper limit",
+        "It avoids the complexity of load balancing",
+        "It survives machine failure",
+        "It needs an L7 load balancer"
+      ],
+      "correct": 1,
+      "explanation": "One machine means nothing to balance. It does have a limit and does not survive that machine failing."
+    },
+    {
+      "question": "Which requirement pushes you toward horizontal scaling?",
+      "options": [
+        "The service must stay up if one machine dies",
+        "The team wants fewer moving parts",
+        "Load is light and steady",
+        "Only one server exists"
+      ],
+      "correct": 0,
+      "explanation": "Surviving a machine failure needs more than one machine."
+    }
+  ]
+}
