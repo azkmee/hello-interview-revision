@@ -14,6 +14,7 @@ const CONTENT = join(ROOT, "content");
 const OUT = join(ROOT, "public", "content.json");
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const SIMS = ["two-indexes", "geohash", "quadtree", "rtree"]; // must match public/sim.js
 
 const errors = [];
 const err = (file, msg) => errors.push(`${file}: ${msg}`);
@@ -75,6 +76,7 @@ for (const dir of readdirSync(CONTENT).sort()) {
     if (c.order !== undefined && !Number.isFinite(c.order)) err(file, "order must be a number");
     if (!isStrArr(c.points)) err(file, "points must be a non-empty list of strings");
     for (const k of ["trade", "code"]) if (c[k] !== undefined && typeof c[k] !== "string") err(file, `${k} must be a string`);
+    if (c.sim !== undefined && !SIMS.includes(c.sim)) err(file, `sim must be one of ${SIMS.join(", ")}`);
     if (!isStr(c.test)) err(file, "test (self-test question) missing");
     if (!isStr(c.answer)) err(file, "answer missing");
     if (!Array.isArray(c.questions)) err(file, "questions must be a list (can be empty)");

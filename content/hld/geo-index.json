@@ -1,0 +1,46 @@
+{
+  "id": "geo-index",
+  "topic": "Database Indexing",
+  "title": "Geospatial index: why 2D is different",
+  "order": 4,
+  "added": "2026-12-07",
+  "points": [
+    "A location is two-dimensional: a nearby search must limit both latitude and longitude at once.",
+    "With two separate 1D indexes, the latitude index returns a whole horizontal band and the longitude index a whole vertical band.",
+    "The database must then intersect the two results, so it reads far more area than the box it actually wants.",
+    "A spatial index (geohash, quadtree or R-tree) keeps nearby points together so that most of the other area is never read."
+  ],
+  "trade": "Use a spatial index for queries such as 'what is near me' or 'what is inside this area'. Separate B-trees on latitude and longitude are fine for filtering one of them alone. Geohash reuses a B-tree on strings, while quadtrees and R-trees are tree structures built around space.",
+  "steps": [
+    "The latitude index returns every point in a band across the whole map.",
+    "The longitude index returns every point in a band down the whole map.",
+    "Only the small overlap of the two bands is wanted; everything else read was wasted."
+  ],
+  "sim": "two-indexes",
+  "test": "A table has a B-tree on latitude and another on longitude. Why is 'restaurants within 1 km' still slow in a large dataset?",
+  "answer": "Each index narrows only one dimension, so each returns a long band of far-away rows. The database reads both and intersects them to keep the small overlap.",
+  "questions": [
+    {
+      "question": "With separate indexes on latitude and longitude, what does the latitude index return for a small search box?",
+      "options": [
+        "Only the points inside the box",
+        "Every point in that latitude band, at any longitude",
+        "Points sorted by distance from the centre",
+        "The nearest points in both dimensions"
+      ],
+      "correct": 1,
+      "explanation": "It knows nothing about longitude, so the whole band comes back. 'Only the points inside' needs both dimensions at once."
+    },
+    {
+      "question": "A delivery app must find drivers inside a map area, quickly, as the data grows. What is the best choice?",
+      "options": [
+        "A hash index on latitude and longitude",
+        "Two B-trees, one per coordinate",
+        "A spatial index over the location",
+        "One B-tree on the driver id"
+      ],
+      "correct": 2,
+      "explanation": "A spatial index narrows both dimensions together. Two B-trees work but read two large bands and intersect them."
+    }
+  ]
+}

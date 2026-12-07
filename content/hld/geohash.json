@@ -1,0 +1,60 @@
+{
+  "id": "geohash",
+  "topic": "Database Indexing",
+  "title": "Geohash",
+  "order": 5,
+  "added": "2026-12-07",
+  "points": [
+    "Geohash turns a 2D location into a string by splitting the map into cells, then splitting each cell again, level by level.",
+    "In a simplified form with 4 cells per level, level 1 is 0 to 3, level 2 is 00 to 33, and level 3 is 000 to 333; real geohashes use 32 characters per level.",
+    "The longer the string, the smaller and more precise the cell, and a shared prefix means two points are in the same larger cell.",
+    "Because the result is an ordinary ordered string, a normal B-tree index can serve spatial queries with prefix or range scans.",
+    "Two cells that are side by side can fall in different major cells and share no prefix, so one prefix search can miss close neighbours."
+  ],
+  "trade": "Use when you want spatial queries from an ordinary B-tree or key-value store. The catch is the cell edges: search the neighbouring cells as well as your own, then filter by real distance. Versus a quadtree: geohash cells are fixed by the string length, while a quadtree splits only where points are dense.",
+  "code": "-- geohash is an ordinary string column with a B-tree index\nSELECT id, lat, lng FROM places\nWHERE geohash LIKE '033%'   -- my cell\n   OR geohash LIKE '122%';  -- neighbouring cell across the edge\n-- then filter the rows by real distance",
+  "steps": [
+    "Level 1 picks one of four major cells; this point is in cell 0.",
+    "Level 2 splits that cell again, giving 03.",
+    "Level 3 gives 033, which is stored as a string in a B-tree.",
+    "The cell just to the right is 122: next to it on the map, but with no shared prefix."
+  ],
+  "sim": "geohash",
+  "test": "A rider and a driver stand 20 m apart but a prefix search on the rider's geohash does not find the driver. Why, and what do you do?",
+  "answer": "They are on opposite sides of a major cell boundary, so their strings share no prefix. Search the neighbouring cells too and filter the results by distance.",
+  "questions": [
+    {
+      "question": "Why can a plain B-tree serve geohash queries?",
+      "options": [
+        "A B-tree can compare two dimensions at the same time",
+        "Geohashes are hashed, so every lookup is constant time",
+        "A geohash is an ordered string, so a cell is a range of keys",
+        "A geohash stores each point's neighbours beside it"
+      ],
+      "correct": 2,
+      "explanation": "All keys with one prefix sit together in sorted order. It is not a hash in the hash-index sense: order is what makes it work."
+    },
+    {
+      "question": "Which statement about two geohashes is safe?",
+      "options": [
+        "Points that are close always share a long prefix",
+        "Points that share a long prefix are in the same small cell",
+        "Points with no shared prefix are always far apart",
+        "A longer geohash covers a larger area"
+      ],
+      "correct": 1,
+      "explanation": "A shared prefix guarantees a shared cell. The reverse fails at cell edges, where close points can have completely different codes."
+    },
+    {
+      "question": "You need more precise matching with geohash. What changes?",
+      "options": [
+        "Use a shorter string",
+        "Add a hash index",
+        "Split latitude and longitude",
+        "Use a longer string"
+      ],
+      "correct": 3,
+      "explanation": "Each extra character splits the cell again. A shorter string means a bigger cell."
+    }
+  ]
+}

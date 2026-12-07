@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 328" role="img" aria-label="Geohash cells split level by level; neighbouring cells 033 and 122 share no prefix">
+<text class="h" x="12" y="18" style="text-anchor:start">Each level adds one digit</text>
+<rect class="box amber" x="134.0" y="138.0" width="36.0" height="36.0" rx="0"/>
+<rect class="box red" x="170.0" y="138.0" width="36.0" height="36.0" rx="0"/>
+<path class="ln grey" d="M26 30h288v288h-288z"/>
+<path class="ln grey bold" d="M170 30v288M26 174h288"/>
+<path class="ln grey" d="M98 30v144M26 102h144"/>
+<path class="ln grey dash" d="M134 102v72M98 138h72"/>
+<text class="t" x="242.0" y="102.0">1</text>
+<text class="t" x="98.0" y="246.0">2</text>
+<text class="t" x="242.0" y="246.0">3</text>
+<text class="small" x="62.0" y="66.0">00</text>
+<text class="small" x="134.0" y="66.0">01</text>
+<text class="small" x="62.0" y="138.0">02</text>
+<text class="small" x="116" y="124">030</text>
+<text class="small" x="152" y="124">031</text>
+<text class="small" x="116" y="160">032</text>
+<text class="h" x="152" y="160">033</text>
+<text class="h" x="188" y="160">122</text>
+<circle class="dot blue" cx="40" cy="160" r="10"/>
+<text class="n" x="40" y="164">1</text>
+<circle class="dot blue" cx="96" cy="104" r="10"/>
+<text class="n" x="96" y="108">2</text>
+<circle class="dot amber" cx="136" cy="140" r="10"/>
+<text class="n" x="136" y="144">3</text>
+<circle class="dot red" cx="206" cy="140" r="10"/>
+<text class="n" x="206" y="144">4</text>
+</svg>

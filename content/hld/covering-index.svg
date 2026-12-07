@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 248" role="img" aria-label="An ordinary index needs a second read from the table; a covering index answers by itself">
+<defs><marker id="covering-index-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="covering-index-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="covering-index-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<text class="h" x="12" y="18" style="text-anchor:start">Ordinary index</text>
+<rect class="box grey" x="12" y="52" width="60" height="46" rx="9"/>
+<text class="t" x="42.0" y="72">query</text>
+<text class="small" x="42.0" y="89">id 42</text>
+<rect class="box blue" x="116" y="52" width="92" height="46" rx="9"/>
+<text class="t" x="162.0" y="72">index</text>
+<text class="small" x="162.0" y="89">key → row</text>
+<rect class="box amber" x="244" y="52" width="84" height="46" rx="9"/>
+<text class="t" x="286.0" y="72">table</text>
+<text class="small" x="286.0" y="89">total</text>
+<path class="ln blue" d="M72 75H113" marker-end="url(#covering-index-blue)"/>
+<circle class="dot blue" cx="93" cy="56" r="10"/>
+<text class="n" x="93" y="60">1</text>
+<path class="ln amber" d="M208 75H241" marker-end="url(#covering-index-amber)"/>
+<circle class="dot amber" cx="226" cy="56" r="10"/>
+<text class="n" x="226" y="60">2</text>
+<text class="h" x="12" y="148" style="text-anchor:start">Covering index</text>
+<rect class="box grey" x="12" y="166" width="60" height="46" rx="9"/>
+<text class="t" x="42.0" y="186">query</text>
+<text class="small" x="42.0" y="203">id 42</text>
+<rect class="box green" x="116" y="166" width="140" height="46" rx="9"/>
+<text class="t" x="186.0" y="186">index</text>
+<text class="small" x="186.0" y="203">key + total</text>
+<path class="ln blue" d="M72 180H113" marker-end="url(#covering-index-blue)"/>
+<path class="ln green" d="M116 202H75" marker-end="url(#covering-index-green)"/>
+<circle class="dot green" cx="94" cy="222" r="10"/>
+<text class="n" x="94" y="226">3</text>
+<text class="small" x="186" y="236">table not touched</text>
+</svg>

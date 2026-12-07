@@ -1,0 +1,59 @@
+{
+  "id": "rtree",
+  "topic": "Database Indexing",
+  "title": "R-tree",
+  "order": 7,
+  "added": "2026-12-07",
+  "points": [
+    "An R-tree groups nearby entries into bounding boxes, each holding at most a set number of entries.",
+    "Those boxes then become the entries of the next level up, which are grouped into bigger boxes in the same way.",
+    "A search walks the tree depth-first and goes into a box only if it overlaps the search boundary.",
+    "At the lowest level, each entry in an overlapping box is checked against the search boundary.",
+    "Boxes at the same level may overlap, so a search can have to go down more than one of them."
+  ],
+  "trade": "Use for spatial data, including shapes with a size such as roads or delivery zones; PostGIS offers it through GiST indexes. Versus a quadtree: R-tree boxes fit the data rather than fixed quarters, but overlapping boxes mean extra branches to search. Like a B-tree, it is a balanced tree whose full nodes split.",
+  "steps": [
+    "Start at the top: box A overlaps the search box, so go into it before looking at B.",
+    "Inside A, box A1 does not overlap: skip it.",
+    "A2 overlaps: check each of its points against the search box.",
+    "Back at the top level, B does not overlap, so all of B is skipped."
+  ],
+  "sim": "rtree",
+  "test": "Two bounding boxes at the same level both overlap your search area. Can the search stop after finding results in the first one?",
+  "answer": "No. Boxes can overlap and each may hold matching entries, so the search finishes the first branch depth-first and then goes down the second.",
+  "questions": [
+    {
+      "question": "What is the entry of an upper level in an R-tree?",
+      "options": [
+        "A fixed quarter of the parent",
+        "A bounding box of a group below",
+        "A prefix of a location string",
+        "A hash of the point"
+      ],
+      "correct": 1,
+      "explanation": "Boxes at one level become the entries of the next. Fixed quarters are how a quadtree works."
+    },
+    {
+      "question": "In a depth-first R-tree search, a box overlaps the search boundary. What happens next?",
+      "options": [
+        "Its contents are searched before the next box at the same level",
+        "All boxes at the same level are searched before going down",
+        "Every entry in the box is returned as a result",
+        "The box is split in two"
+      ],
+      "correct": 0,
+      "explanation": "Depth-first finishes one branch first. Overlapping does not make every entry a result: each must still be checked."
+    },
+    {
+      "question": "A dataset holds delivery zones (areas, not points). Which index suits it best?",
+      "options": [
+        "Hash index",
+        "Two B-trees on latitude and longitude",
+        "R-tree",
+        "LSM tree"
+      ],
+      "correct": 2,
+      "explanation": "An R-tree indexes bounding boxes, so shapes fit naturally. The others index single keys."
+    }
+  ]
+}

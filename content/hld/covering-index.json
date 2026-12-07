@@ -1,0 +1,57 @@
+{
+  "id": "covering-index",
+  "topic": "Database Indexing",
+  "title": "Covering index",
+  "order": 8,
+  "added": "2026-12-07",
+  "points": [
+    "A covering index holds every column a query needs, so the query is answered from the index alone.",
+    "Columns that are only read, not filtered or sorted on, can be stored in the index alongside the search key.",
+    "Those stored values are copied in when the index is built and kept up to date as the rows change.",
+    "The database then skips the extra step of going to the main table to fetch the values."
+  ],
+  "trade": "Use for frequent, read-heavy queries that return a few columns. The cost is a larger index and more work on writes, because a change to a stored column must update the index too. Versus an ordinary index: that finds the row, then still reads the table for the other columns.",
+  "code": "-- PostgreSQL: user_id is the search key, total is only stored\nCREATE INDEX idx_orders_user ON orders (user_id) INCLUDE (total);\n\nSELECT total FROM orders WHERE user_id = 42; -- index-only scan",
+  "steps": [
+    "An ordinary index finds the matching key.",
+    "It must then go to the main table to read the other column.",
+    "A covering index finds the key and returns the stored value directly, with no table read."
+  ],
+  "test": "A busy query is SELECT total FROM orders WHERE user_id = ?. There is an index on user_id. How can you make it cheaper, and what do you pay?",
+  "answer": "Store total in the user_id index so the query never reads the table. The index gets bigger and writes that change total must also update it.",
+  "questions": [
+    {
+      "question": "Which query is fully covered by an index on (email) that also stores name?",
+      "options": [
+        "SELECT * FROM users WHERE email = ?",
+        "SELECT email FROM users WHERE name = ?",
+        "SELECT name FROM users WHERE email = ?",
+        "SELECT name, phone FROM users WHERE email = ?"
+      ],
+      "correct": 2,
+      "explanation": "It searches by email and needs only name. SELECT * and phone need columns that only the table has."
+    },
+    {
+      "question": "What is the main cost of adding stored columns to an index?",
+      "options": [
+        "Reads must visit the table twice",
+        "The index can no longer be sorted",
+        "Exact matches stop working",
+        "Larger index and extra work on writes"
+      ],
+      "correct": 3,
+      "explanation": "The copied values take space and must be maintained. Reads of covered queries get cheaper, not dearer."
+    },
+    {
+      "question": "When is a covering index least worthwhile?",
+      "options": [
+        "A column returned by a very frequent query",
+        "A column that is rewritten constantly and rarely read",
+        "A lookup that returns two small columns",
+        "A read-heavy product listing"
+      ],
+      "correct": 1,
+      "explanation": "Every write pays to update the copy and few reads benefit."
+    }
+  ]
+}

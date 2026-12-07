@@ -1,0 +1,59 @@
+{
+  "id": "quadtree",
+  "topic": "Database Indexing",
+  "title": "Quadtree",
+  "order": 6,
+  "added": "2026-12-07",
+  "points": [
+    "A quadtree starts with one square, and when a quadrant holds more than the allowed maximum of points it splits into four.",
+    "Splitting repeats, so crowded areas end up with many small quadrants and empty areas stay as a few large ones.",
+    "A search takes a point and a distance, which together form a search box, and walks down from the largest quadrants.",
+    "A quadrant that does not overlap the search box is skipped together with everything inside it.",
+    "An overlapping quadrant is opened into its sub-quadrants if it has them; otherwise each of its points is checked against the box."
+  ],
+  "trade": "Use for point data with uneven density, such as places in cities versus countryside. Versus geohash: the depth adapts to the data instead of being fixed by a string length. Versus an R-tree: a quadtree divides space into fixed quarters, while an R-tree draws boxes around the data.",
+  "steps": [
+    "Check the four top quadrants; only the ones that overlap the search box are kept.",
+    "The overlapping quadrant has sub-quadrants, so check those and skip the ones outside the box.",
+    "Keep going down until a quadrant has no sub-quadrants.",
+    "Test each point in it: keep those inside the box, ignore the rest."
+  ],
+  "sim": "quadtree",
+  "test": "A city centre holds 10,000 points and the suburbs hold 50. What does the quadtree look like, and what does a suburb search avoid?",
+  "answer": "The centre is split many levels deep into small quadrants while the suburbs stay as a few large ones. A suburb search skips the centre's whole subtree because it does not overlap the search box.",
+  "questions": [
+    {
+      "question": "When does a quadrant split?",
+      "options": [
+        "When a search box overlaps it",
+        "After a fixed number of searches",
+        "When the tree is rebuilt overnight",
+        "When it holds more points than the allowed maximum"
+      ],
+      "correct": 3,
+      "explanation": "Splitting is driven by how many points are in the quadrant. Searches only read the tree."
+    },
+    {
+      "question": "During a search, a large quadrant does not overlap the search box. What happens?",
+      "options": [
+        "Its points are checked one by one",
+        "It and all its sub-quadrants are skipped",
+        "Its sub-quadrants are checked anyway",
+        "It is split so it can be checked"
+      ],
+      "correct": 1,
+      "explanation": "Sub-quadrants lie inside their parent, so none of them can overlap either. That pruning is where the speed comes from."
+    },
+    {
+      "question": "Quadtree versus geohash: what is the key difference in how cells are sized?",
+      "options": [
+        "A quadtree splits only where points are dense",
+        "A quadtree always uses equal-sized cells",
+        "Geohash splits when a cell becomes full",
+        "Geohash cells overlap, quadtree cells never do"
+      ],
+      "correct": 0,
+      "explanation": "The quadtree adapts to the data. Geohash precision comes from the string length, regardless of how many points are there."
+    }
+  ]
+}

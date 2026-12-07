@@ -18,6 +18,7 @@ Browser ──same origin──> Cloudflare Worker ──> static files (public/
 | `content/quizzes/<YYYY-MM-DD>.json` | Optional generated quiz for that day: `{ date, questions: [{ concept, question, options, correct, explanation }] }` |
 | `scripts/build.mjs` | Validates `content/` and writes `public/content.json`. Runs on every `wrangler dev`/`deploy` and in CI. |
 | `public/index.html` | The app. |
+| `public/sim.js` | Interactive spatial index simulations, shown in Study. |
 | `worker/index.js` | Worker: serves `public/`, handles `/api/*`. |
 | `migrations/` | D1 schema. |
 
@@ -33,6 +34,7 @@ Browser ──same origin──> Cloudflare Worker ──> static files (public/
   "trade": "...",                   // optional
   "code": "...",                    // optional
   "steps": ["..."],                 // the sequence for a numbered diagram; step N = badge N
+  "sim": "quadtree",                // optional interactive simulation: two-indexes, geohash, quadtree, rtree
   "test": "Self-test question shown in Revise",
   "answer": "Answer revealed in Revise",
   "questions": [{ "question": "...", "options": ["a", "b", "c", "d"], "correct": 1, "explanation": "..." }]

@@ -76,6 +76,41 @@ pre{background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:12
 .diagram text.n{fill:var(--surface);font-size:11.5px;font-weight:600}
 .diagram text.x{fill:var(--bad);font-size:17px;font-weight:600}
 .steps{margin:10px 0 0;padding-left:22px}
+/* Interactive simulations (public/sim.js) */
+.sim{margin-top:6px}
+.sim .btn{padding:6px 12px;font-size:14px}
+.sim input[type=range]{vertical-align:middle;width:110px;accent-color:var(--accent)}
+.sim>p{margin:6px 0}
+.sim svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;cursor:crosshair;text-anchor:middle;font-family:var(--f-mono)}
+.sim svg.sim-tree{cursor:default;margin-top:10px}
+.sim line{stroke:var(--line)}
+.sim .tn{fill:var(--bg);stroke:var(--muted)}
+.sim .tn.open{stroke:var(--accent);stroke-width:2}
+.sim .tn.visited{fill:var(--accent-soft);stroke:var(--accent)}
+.sim .tn.skipped{stroke:var(--bad);stroke-dasharray:3 3}
+.sim .tn.current{stroke:var(--ink);stroke-width:3}
+.sim text.tt{fill:var(--ink);font-size:11px}
+.sim text.name{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.sim .sim-text{min-height:3.2em;font-size:14px}
+.sim rect{fill:none;stroke-width:1}
+.sim .plane{fill:var(--bg);stroke:var(--muted)}
+.sim .node,.sim .cell{stroke:var(--line)}
+.sim .major,.sim .midbox{stroke:var(--muted);stroke-width:1.4}
+.sim .leafbox{stroke:var(--warn)}
+.sim .strip,.sim .visited{fill:var(--accent);fill-opacity:.12}
+.sim .current{stroke:var(--ink);stroke-width:3}
+.sim .search{stroke:var(--accent);stroke-width:2.2}
+.sim text{fill:var(--muted);font-size:9px}
+.sim text.hot{fill:var(--accent);font-weight:600}
+.sim .pt{fill:var(--muted)}
+.sim .pt.seen{fill:var(--ink)}
+.sim .pt.hit{fill:var(--accent)}
+.sim .pt.new{fill:var(--good)}
+.sim-list{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:8px}
+.sim-list code{font:400 12px var(--f-mono);padding:0 4px;border:1px solid var(--line);border-radius:4px}
+.sim-list code.seen{border-color:var(--ink)}
+.sim-list code.hit{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.sim-list code.new{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .pill{font:500 12px var(--f-body);padding:3px 9px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
 .new{background:var(--warn-soft);color:var(--warn)}
 .ok{background:var(--good-soft);color:var(--good)}
@@ -127,6 +162,7 @@ select{font:500 15px var(--f-body);padding:8px 10px;border:1px solid var(--line)
   <main id="view"></main>
 </div>
 
+<script src="sim.js"></script>
 <script>
 /* Content (concepts, questions, generated quizzes) comes from content.json, built from content/ by
    scripts/build.mjs. Review state is cached in localStorage and synced to the Worker API (/api/*),
@@ -305,6 +341,7 @@ function renderStudy(root){
       c.points.forEach(function(p){ul.appendChild(el("li",{text:p}));});
       b.appendChild(ul);
       if(c.diagram){ b.appendChild(el("h3",{text:"Flow"})); b.appendChild(figure(c)); }
+      if(c.sim){ b.appendChild(el("h3",{text:"Try it"})); b.appendChild(window.Sim.mount(c.id,c.sim)); }
       if(c.code){ b.appendChild(el("h3",{text:"Example"})); b.appendChild(el("pre",{text:c.code})); }
       if(c.trade){ b.appendChild(el("h3",{text:"Trade-offs"})); b.appendChild(el("p",{text:c.trade})); }
       b.appendChild(el("h3",{text:"Self-test"}));

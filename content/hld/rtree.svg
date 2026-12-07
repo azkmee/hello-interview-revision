@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 522" role="img" aria-label="R-tree search goes depth-first into overlapping boxes and skips the rest">
+<text class="h" x="12" y="18" style="text-anchor:start">Depth-first: A, then A1, A2, then B</text>
+<path class="ln grey bold" d="M24 36h200v190h-200z"/>
+<text class="t" x="36" y="54">A</text>
+<path class="ln amber" d="M38 64h76v70h-76z"/>
+<text class="small" x="50" y="80">A1</text>
+<path class="ln amber" d="M108 126h100v86h-100z"/>
+<text class="small" x="124" y="204">A2</text>
+<path class="ln grey bold" d="M234 150h86v130h-86z"/>
+<text class="t" x="306" y="168">B</text>
+<path class="ln amber" d="M244 178h62v40h-62z"/>
+<path class="ln amber" d="M250 232h60v38h-60z"/>
+<path class="ln blue bold" d="M138 140h66v56h-66z"/>
+<circle class="dot grey" cx="58" cy="100" r="3.5"/>
+<circle class="dot grey" cx="84" cy="116" r="3.5"/>
+<circle class="dot grey" cx="98" cy="88" r="3.5"/>
+<circle class="dot grey" cx="120" cy="150" r="3.5"/>
+<circle class="dot grey" cx="126" cy="184" r="3.5"/>
+<circle class="dot grey" cx="262" cy="190" r="3.5"/>
+<circle class="dot grey" cx="288" cy="208" r="3.5"/>
+<circle class="dot grey" cx="266" cy="246" r="3.5"/>
+<circle class="dot grey" cx="298" cy="262" r="3.5"/>
+<circle class="dot blue" cx="158" cy="160" r="4.5"/>
+<circle class="dot blue" cx="188" cy="178" r="4.5"/>
+<circle class="dot blue" cx="24" cy="36" r="10"/>
+<text class="n" x="24" y="40">1</text>
+<circle class="dot red" cx="38" cy="64" r="10"/>
+<text class="n" x="38" y="68">2</text>
+<circle class="dot green" cx="108" cy="126" r="10"/>
+<text class="n" x="108" y="130">3</text>
+<circle class="dot red" cx="234" cy="150" r="10"/>
+<text class="n" x="234" y="154">4</text>
+<text class="small" x="256" y="212">B1</text>
+<text class="small" x="266" y="264">B2</text>
+<text class="small" x="170" y="300">blue box = search area</text>
+<text class="h" x="12" y="326" style="text-anchor:start">The same boxes as a tree</text>
+<path class="ln grey" d="M170 366L92 392M170 366L248 392"/>
+<path class="ln grey" d="M92 420L52 450M92 420L132 450"/>
+<path class="ln grey" d="M248 420L208 450M248 420L288 450"/>
+<rect class="box grey" x="140" y="338" width="60" height="28" rx="7"/>
+<text class="t" x="170.0" y="357">root</text>
+<rect class="box blue" x="70" y="392" width="44" height="28" rx="7"/>
+<text class="t" x="92.0" y="411">A</text>
+<rect class="box red" x="226" y="392" width="44" height="28" rx="7"/>
+<text class="t" x="248.0" y="411">B</text>
+<rect class="box red" x="30" y="450" width="44" height="28" rx="7"/>
+<text class="t" x="52.0" y="469">A1</text>
+<rect class="box green" x="110" y="450" width="44" height="28" rx="7"/>
+<text class="t" x="132.0" y="469">A2</text>
+<rect class="box grey" x="186" y="450" width="44" height="28" rx="7"/>
+<text class="t" x="208.0" y="469">B1</text>
+<rect class="box grey" x="266" y="450" width="44" height="28" rx="7"/>
+<text class="t" x="288.0" y="469">B2</text>
+<circle class="dot grey" cx="42" cy="490" r="3.5"/>
+<circle class="dot grey" cx="52" cy="490" r="3.5"/>
+<circle class="dot grey" cx="62" cy="490" r="3.5"/>
+<circle class="dot grey" cx="117" cy="490" r="3.5"/>
+<circle class="dot grey" cx="127" cy="490" r="3.5"/>
+<circle class="dot blue" cx="137" cy="490" r="3.5"/>
+<circle class="dot blue" cx="147" cy="490" r="3.5"/>
+<circle class="dot grey" cx="203" cy="490" r="3.5"/>
+<circle class="dot grey" cx="213" cy="490" r="3.5"/>
+<circle class="dot grey" cx="283" cy="490" r="3.5"/>
+<circle class="dot grey" cx="293" cy="490" r="3.5"/>
+<circle class="dot blue" cx="70" cy="392" r="10"/>
+<text class="n" x="70" y="396">1</text>
+<circle class="dot red" cx="30" cy="450" r="10"/>
+<text class="n" x="30" y="454">2</text>
+<circle class="dot green" cx="110" cy="450" r="10"/>
+<text class="n" x="110" y="454">3</text>
+<circle class="dot red" cx="226" cy="392" r="10"/>
+<text class="n" x="226" y="396">4</text>
+<text class="small" x="52" y="512">skipped</text>
+<text class="small" x="132" y="512">checked</text>
+<text class="small" x="248" y="512">skipped with B</text>
+</svg>
