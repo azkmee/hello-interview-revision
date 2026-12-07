@@ -59,6 +59,23 @@ h2{font:600 13px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase
 .body h3{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
 .body p{margin:0}
 pre{background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:12px 14px;margin:6px 0 0;overflow-x:auto;font:400 13px/1.5 var(--f-mono)}
+/* Concept illustrations (content/<chapter>/<id>.svg) */
+.diagram{margin-top:6px}
+.diagram svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;font-family:var(--f-body);text-anchor:middle}
+.diagram .grey{--c:var(--muted)} .diagram .blue{--c:var(--accent)} .diagram .amber{--c:var(--warn)} .diagram .green{--c:var(--good)} .diagram .red{--c:var(--bad)}
+.diagram .box{fill:var(--bg);stroke:var(--c);stroke-width:1.6}
+.diagram .band{fill:var(--good-soft)}
+.diagram .ln{fill:none;stroke:var(--c);stroke-width:1.7}
+.diagram .ln.dash{stroke-dasharray:5 5}
+.diagram .ln.bold{stroke-width:3}
+.diagram .head,.diagram .dot{fill:var(--c)}
+.diagram text{fill:var(--muted);font-size:12px}
+.diagram text.t{fill:var(--ink);font-size:13.5px;font-weight:600}
+.diagram text.small{font-size:12px}
+.diagram text.h{fill:var(--ink);font-size:12.5px;font-weight:600}
+.diagram text.n{fill:var(--surface);font-size:11.5px;font-weight:600}
+.diagram text.x{fill:var(--bad);font-size:17px;font-weight:600}
+.steps{margin:10px 0 0;padding-left:22px}
 .pill{font:500 12px var(--f-body);padding:3px 9px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
 .new{background:var(--warn-soft);color:var(--warn)}
 .ok{background:var(--good-soft);color:var(--good)}
@@ -142,6 +159,13 @@ function el(tag,attrs,kids){
 function addDays(d,n){var t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10);}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function uniq(a){ return a.filter(function(x,i){ return a.indexOf(x)===i; }); }
+// Diagrams are SVG files from content/, checked by scripts/build.mjs.
+function figure(c){
+  var fig=el("div",{class:"diagram"}); fig.innerHTML=c.diagram;
+  var kids=[fig];
+  if(c.steps) kids.push(el("ol",{class:"steps"},c.steps.map(function(t){return el("li",{text:t});})));
+  return el("div",{},kids);
+}
 function titleOf(id){ return BYID[id]?BYID[id].title:id; }
 
 function chapterInfo(){ return CONTENT.chapters.filter(function(c){return c.id===state.chapter;})[0]||CONTENT.chapters[0]; }
@@ -280,6 +304,7 @@ function renderStudy(root){
       var ul=el("ul",{style:"margin:0;padding-left:20px"});
       c.points.forEach(function(p){ul.appendChild(el("li",{text:p}));});
       b.appendChild(ul);
+      if(c.diagram){ b.appendChild(el("h3",{text:"Flow"})); b.appendChild(figure(c)); }
       if(c.code){ b.appendChild(el("h3",{text:"Example"})); b.appendChild(el("pre",{text:c.code})); }
       if(c.trade){ b.appendChild(el("h3",{text:"Trade-offs"})); b.appendChild(el("p",{text:c.trade})); }
       b.appendChild(el("h3",{text:"Self-test"}));
@@ -340,6 +365,7 @@ function renderRevise(root){
     var ul=el("ul",{style:"margin:12px 0 0;padding-left:20px"});
     c.points.forEach(function(p){ul.appendChild(el("li",{text:p}));});
     card.appendChild(ul);
+    if(c.diagram){ card.appendChild(el("h2",{text:"Flow"})); card.appendChild(figure(c)); }
     var good=el("button",{class:"btn good",text:"Got it",onclick:function(){rate(c.id,true);}});
     var bad=el("button",{class:"btn bad",text:"Struggled",onclick:function(){rate(c.id,false);}});
     if(!state.loaded){ good.disabled=true; bad.disabled=true; }

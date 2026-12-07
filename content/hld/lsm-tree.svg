@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 430" role="img" aria-label="LSM tree: write path through WAL and memtable to SSTables, and read path">
+<defs><marker id="lsm-tree-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="lsm-tree-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="lsm-tree-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="lsm-tree-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="lsm-tree-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<text class="h" x="12" y="18" style="text-anchor:start">WRITE</text>
+<rect class="box blue" x="8" y="52" width="66" height="46" rx="9"/>
+<text class="t" x="41" y="80">write</text>
+<rect class="box amber" x="112" y="28" width="180" height="46" rx="9"/>
+<text class="t" x="202" y="49">WAL</text>
+<text class="s" x="202" y="65">log on disk, for recovery</text>
+<rect class="box blue" x="112" y="92" width="180" height="46" rx="9"/>
+<text class="t" x="202" y="113">memtable</text>
+<text class="s" x="202" y="129">in RAM</text>
+<path class="ln blue" d="M74 68C94 68 90 51 109 51" marker-end="url(#lsm-tree-blue)"/>
+<path class="ln blue" d="M74 82C94 82 90 115 109 115" marker-end="url(#lsm-tree-blue)"/>
+<circle class="dot blue" cx="91" cy="52" r="10"/>
+<text class="n" x="91" y="56">1</text>
+<circle class="dot blue" cx="91" cy="114" r="10"/>
+<text class="n" x="91" y="118">1</text>
+<rect class="box green" x="112" y="178" width="180" height="46" rx="9"/>
+<text class="t" x="202" y="199">SSTable</text>
+<text class="s" x="202" y="215">sorted file on disk</text>
+<path class="ln blue" d="M170 138V175" marker-end="url(#lsm-tree-blue)"/>
+<circle class="dot blue" cx="170" cy="157" r="10"/>
+<text class="n" x="170" y="161">2</text>
+<text class="s" x="185" y="161" style="text-anchor:start">when full</text>
+<path class="ln amber dash" d="M292 201H314V51H295" marker-end="url(#lsm-tree-amber)"/>
+<circle class="dot amber" cx="314" cy="140" r="10"/>
+<text class="n" x="314" y="144">3</text>
+<text class="s" x="314" y="220">clear</text>
+<text class="h" x="12" y="258" style="text-anchor:start">READ</text>
+<rect class="box blue" x="8" y="270" width="66" height="46" rx="9"/>
+<text class="t" x="41" y="298">read</text>
+<rect class="box blue" x="112" y="270" width="180" height="46" rx="9"/>
+<text class="t" x="202" y="291">memtable</text>
+<text class="s" x="202" y="307">checked first</text>
+<path class="ln blue" d="M74 293H109" marker-end="url(#lsm-tree-blue)"/>
+<circle class="dot blue" cx="92" cy="293" r="10"/>
+<text class="n" x="92" y="297">4</text>
+<rect class="box green" x="112" y="336" width="180" height="46" rx="9"/>
+<text class="t" x="202" y="357">SSTables</text>
+<text class="s" x="202" y="373">bloom filter, then index</text>
+<path class="ln blue" d="M202 316V333" marker-end="url(#lsm-tree-blue)"/>
+<circle class="dot blue" cx="181" cy="325" r="10"/>
+<text class="n" x="181" y="329">5</text>
+<text class="s" x="217" y="329" style="text-anchor:start">if not there</text>
+<text class="s" x="170" y="410">Background: compaction merges SSTables</text>
+</svg>

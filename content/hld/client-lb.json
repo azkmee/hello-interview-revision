@@ -11,6 +11,7 @@
     "DNS can return backup addresses to try if one is unavailable."
   ],
   "trade": "Use when you control the clients or can tolerate stale routing. If the server list must change quickly for clients you do not control, put a load balancer in front.",
+  "steps": ["The client gets the server addresses, for example from DNS.", "The client itself picks a server and calls it directly.", "If that server is unavailable, it can try a backup address."],
   "test": "Why is client-side balancing fine for internal gRPC calls and for DNS, but awkward for a public client that must react to server changes within seconds?",
   "answer": "Internal clients are few and controlled. DNS serves many clients but updates slowly. Fast reaction for uncontrolled clients is better done by a load balancer.",
   "questions": [

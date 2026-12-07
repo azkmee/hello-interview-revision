@@ -10,6 +10,7 @@
     "This makes it safe to retry a request when you do not know whether it succeeded."
   ],
   "trade": "Matters wherever calls can be retried, such as payments. Reads and 'set to value X' are naturally idempotent; 'add X' or 'create' are not without extra protection such as an idempotency key.",
+  "steps": ["The client sends a request and the server applies the change.", "The response is lost, so the client doesn't know whether it worked.", "The client retries the same request.", "The server does not apply the change again, so the result is the same as calling once."],
   "test": "A payment request times out and the client retries. How do you avoid charging twice?",
   "answer": "Make the call idempotent, for example with an idempotency key the server records, so a repeat returns the earlier outcome without charging again.",
   "questions": [

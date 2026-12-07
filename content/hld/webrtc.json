@@ -12,6 +12,7 @@
     "A TURN server is the fallback that relays traffic when the clients cannot connect directly."
   ],
   "trade": "Use for direct client-to-client data such as calls. It needs supporting servers (signaling, STUN, TURN). WebSockets are simpler when traffic should go through your server.",
+  "steps": ["Both clients connect to the signaling server.", "Each client asks the STUN server for its own public IP address and port.", "The clients swap that connection information through the signaling server.", "They connect peer to peer and send data directly. If they can't, a TURN server relays the traffic."],
   "test": "Client A is behind a home router and does not know its public address. How does B end up able to reach it?",
   "answer": "A asks STUN for its own public IP and port, then sends that to B through the signaling server. If a direct connection still fails, TURN relays the traffic.",
   "questions": [

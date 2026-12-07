@@ -10,6 +10,7 @@
     "After the upgrade, either side can send messages at any time on the same connection."
   ],
   "trade": "Use when both sides send in real time, such as chat. If only the server pushes, SSE is enough. Unlike WebRTC, traffic goes through your server rather than peer to peer.",
+  "steps": ["The client opens a TCP connection to the server.", "The client sends an HTTP request asking to upgrade to the WebSocket protocol, and the server accepts.", "After the upgrade, either side can send messages at any time on the same connection."],
   "test": "You are building a chat app. Why WebSockets rather than SSE?",
   "answer": "Chat needs both sides to send in real time. SSE only streams from server to client.",
   "questions": [

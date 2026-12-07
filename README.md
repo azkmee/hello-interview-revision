@@ -32,11 +32,15 @@ Browser ──same origin──> Cloudflare Worker ──> static files (public/
   "points": ["..."],
   "trade": "...",                   // optional
   "code": "...",                    // optional
+  "steps": ["..."],                 // the sequence for a numbered diagram; step N = badge N
   "test": "Self-test question shown in Revise",
   "answer": "Answer revealed in Revise",
   "questions": [{ "question": "...", "options": ["a", "b", "c", "d"], "correct": 1, "explanation": "..." }]
 }
 ```
+
+### Diagrams
+An optional `content/<chapter>/<id>.svg` is shown on the card in Study and Revise. It uses the `.diagram` classes in `public/index.html` (no inline colours), so it follows light and dark themes. Numbered badges are `<text class="n">`, and the build fails unless they match the card's `steps`. Copy an existing file in `content/hld/` to start.
 
 ## API
 All routes need `Authorization: Bearer <token>`.

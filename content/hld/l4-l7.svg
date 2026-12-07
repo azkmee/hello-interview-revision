@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292" role="img" aria-label="L4 load balancer routes on IP and port; L7 routes on request content">
+<defs><marker id="l4-l7-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="l4-l7-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="l4-l7-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="l4-l7-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="l4-l7-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<text class="h" x="12" y="18" style="text-anchor:start">L4: routes on IP and port</text>
+<rect class="box blue" x="8" y="48" width="74" height="46" rx="9"/>
+<text class="t" x="45" y="76">Client</text>
+<rect class="box amber" x="126" y="48" width="86" height="46" rx="9"/>
+<text class="t" x="169" y="69">L4 LB</text>
+<text class="s" x="169" y="85">TCP / UDP</text>
+<rect class="box green" x="256" y="30" width="76" height="34" rx="9"/>
+<text class="t" x="294" y="52">Server</text>
+<rect class="box green" x="256" y="78" width="76" height="34" rx="9"/>
+<text class="t" x="294" y="100">Server</text>
+<path class="ln blue" d="M82 71H123" marker-end="url(#l4-l7-blue)"/>
+<path class="ln grey" d="M212 62L253 47" marker-end="url(#l4-l7-grey)"/>
+<path class="ln grey" d="M212 80L253 95" marker-end="url(#l4-l7-grey)"/>
+<text class="s" x="169" y="114">content not read</text>
+<text class="h" x="12" y="160" style="text-anchor:start">L7: reads the request</text>
+<rect class="box blue" x="8" y="202" width="74" height="46" rx="9"/>
+<text class="t" x="45" y="230">Client</text>
+<rect class="box amber" x="126" y="202" width="86" height="46" rx="9"/>
+<text class="t" x="169" y="223">L7 LB</text>
+<text class="s" x="169" y="239">HTTP</text>
+<rect class="box green" x="244" y="172" width="88" height="46" rx="9"/>
+<text class="t" x="288" y="193">API</text>
+<text class="s" x="288" y="209">servers</text>
+<rect class="box green" x="244" y="234" width="88" height="46" rx="9"/>
+<text class="t" x="288" y="255">Image</text>
+<text class="s" x="288" y="271">servers</text>
+<path class="ln blue" d="M82 225H123" marker-end="url(#l4-l7-blue)"/>
+<path class="ln grey" d="M212 214L241 196" marker-end="url(#l4-l7-grey)"/>
+<path class="ln grey" d="M212 236L241 256" marker-end="url(#l4-l7-grey)"/>
+<text class="s" x="222" y="192" style="text-anchor:end">/api</text>
+<text class="s" x="222" y="266" style="text-anchor:end">/img</text>
+</svg>

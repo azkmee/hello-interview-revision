@@ -10,6 +10,7 @@
     "It is one-way: only the server sends over the stream."
   ],
   "trade": "Use when only the server needs to push, such as live updates. If the client must also send continuously in real time, use WebSockets.",
+  "steps": ["The client sends one request.", "The server streams many messages over time within that single response. Only the server sends on the stream."],
   "test": "A dashboard shows live order status and users never send anything back on that channel. SSE or WebSockets?",
   "answer": "SSE: the flow is server to client only, so one long streaming response is enough.",
   "questions": [

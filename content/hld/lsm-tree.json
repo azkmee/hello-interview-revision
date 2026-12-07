@@ -12,6 +12,7 @@
     "A bloom filter says a key is definitely not or possibly in an SSTable, and an index locates it within the file."
   ],
   "trade": "Use for logging, telemetry, streaming events and audit logs; Cassandra uses it, including at Netflix. Versus a B-tree: cheaper writes, costlier reads. SSTables are also merged in the background (compaction) to limit how many a read must check.",
+  "steps": ["A write goes to the write-ahead log (WAL) on disk and to the memtable in RAM.", "When the memtable reaches a threshold, it is flushed to disk as a sorted SSTable.", "The WAL entries covered by that flush can be cleared.", "A read checks the memtable first.", "If the key isn't there, it checks SSTables: the bloom filter skips ones that definitely lack the key, and the index locates it in a file that may have it."],
   "test": "The server crashes before the memtable is flushed. Is the data lost, and why is reading older data slower than in a B-tree?",
   "answer": "No: the memtable is rebuilt by replaying the WAL. A read may have to check the memtable and then several SSTables.",
   "questions": [

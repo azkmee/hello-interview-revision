@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 262" role="img" aria-label="WebSockets: TCP connection, HTTP upgrade, then two-way messages">
+<defs><marker id="websockets-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="websockets-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="websockets-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="websockets-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="websockets-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box blue" x="8" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="53" y="30">Client</text>
+<rect class="box green" x="242" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="287" y="30">Server</text>
+<path class="ln grey dash" d="M53 42V254"/>
+<path class="ln grey dash" d="M287 42V254"/>
+<path class="ln blue" d="M53 76H285" marker-end="url(#websockets-blue)"/>
+<text class="s" x="176" y="69">open TCP connection</text>
+<circle class="dot blue" cx="53" cy="76" r="10"/>
+<text class="n" x="53" y="80">1</text>
+<path class="ln blue" d="M53 116H285" marker-end="url(#websockets-blue)"/>
+<text class="s" x="176" y="109">HTTP: upgrade to WebSocket?</text>
+<circle class="dot blue" cx="53" cy="116" r="10"/>
+<text class="n" x="53" y="120">2</text>
+<path class="ln green" d="M287 150H55" marker-end="url(#websockets-green)"/>
+<text class="s" x="176" y="143">upgrade accepted</text>
+<text class="t small" x="170" y="184">same connection, either side, any time</text>
+<path class="ln amber bold" d="M53 212H285" marker-end="url(#websockets-amber)"/>
+<text class="s" x="170" y="204">client sends</text>
+<text class="s" x="170" y="233">server sends</text>
+<circle class="dot amber" cx="53" cy="212" r="10"/>
+<text class="n" x="53" y="216">3</text>
+<path class="ln amber bold" d="M287 240H55" marker-end="url(#websockets-amber)"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300" role="img" aria-label="B-tree insert: a full node splits and pushes a key up to the parent">
+<defs><marker id="btree-index-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="btree-index-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="btree-index-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="btree-index-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="btree-index-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<text class="h" x="12" y="18" style="text-anchor:start">Insert 25 (here a node holds 3 keys)</text>
+<rect class="box grey" x="153" y="34" width="34" height="32" rx="9"/>
+<text class="t" x="170" y="55">50</text>
+<rect class="box red" x="30" y="100" width="34" height="32" rx="9"/>
+<text class="t" x="47" y="121">20</text>
+<rect class="box red" x="64" y="100" width="34" height="32" rx="9"/>
+<text class="t" x="81" y="121">30</text>
+<rect class="box red" x="98" y="100" width="34" height="32" rx="9"/>
+<text class="t" x="115" y="121">40</text>
+<rect class="box grey" x="236" y="100" width="34" height="32" rx="9"/>
+<text class="t" x="253" y="121">60</text>
+<rect class="box grey" x="270" y="100" width="34" height="32" rx="9"/>
+<text class="t" x="287" y="121">70</text>
+<path class="ln blue" d="M160 66L90 97" marker-end="url(#btree-index-blue)"/>
+<path class="ln grey" d="M180 66L270 97" marker-end="url(#btree-index-grey)"/>
+<circle class="dot blue" cx="120" cy="79" r="10"/>
+<text class="n" x="120" y="83">1</text>
+<text class="s" x="81" y="150">full</text>
+<path class="ln amber" d="M81 160C81 206 100 206 130 206" marker-end="url(#btree-index-amber)"/>
+<circle class="dot amber" cx="92" cy="191" r="10"/>
+<text class="n" x="92" y="195">2</text>
+<text class="s" x="180" y="170" style="text-anchor:start">split, 30 moves up</text>
+<rect class="box amber" x="136" y="190" width="34" height="32" rx="9"/>
+<text class="t" x="153" y="211">30</text>
+<rect class="box amber" x="170" y="190" width="34" height="32" rx="9"/>
+<text class="t" x="187" y="211">50</text>
+<rect class="box green" x="20" y="256" width="34" height="32" rx="9"/>
+<text class="t" x="37" y="277">20</text>
+<rect class="box green" x="54" y="256" width="34" height="32" rx="9"/>
+<text class="t" x="71" y="277">25</text>
+<rect class="box green" x="136" y="256" width="34" height="32" rx="9"/>
+<text class="t" x="153" y="277">40</text>
+<rect class="box grey" x="236" y="256" width="34" height="32" rx="9"/>
+<text class="t" x="253" y="277">60</text>
+<rect class="box grey" x="270" y="256" width="34" height="32" rx="9"/>
+<text class="t" x="287" y="277">70</text>
+<path class="ln grey" d="M137 222L54 253" marker-end="url(#btree-index-grey)"/>
+<path class="ln grey" d="M170 222L153 253" marker-end="url(#btree-index-grey)"/>
+<path class="ln grey" d="M203 222L270 253" marker-end="url(#btree-index-grey)"/>
+</svg>

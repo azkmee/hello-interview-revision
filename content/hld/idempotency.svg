@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 244" role="img" aria-label="Idempotency: a lost response followed by a safe retry">
+<defs><marker id="idempotency-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="idempotency-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="idempotency-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="idempotency-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="idempotency-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box blue" x="8" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="53" y="30">Client</text>
+<rect class="box green" x="242" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="287" y="30">Server</text>
+<path class="ln grey dash" d="M53 42V236"/>
+<path class="ln grey dash" d="M287 42V236"/>
+<path class="ln blue" d="M53 78H285" marker-end="url(#idempotency-blue)"/>
+<text class="s" x="176" y="71">request</text>
+<circle class="dot blue" cx="53" cy="78" r="10"/>
+<text class="n" x="53" y="82">1</text>
+<text class="s" x="280" y="96" style="text-anchor:end">change applied</text>
+<path class="ln red dash" d="M287 124H140" marker-end="url(#idempotency-red)"/>
+<text class="x" x="124" y="130">✕</text>
+<text class="s" x="206" y="116">response lost</text>
+<circle class="dot red" cx="287" cy="124" r="10"/>
+<text class="n" x="287" y="128">2</text>
+<text class="t small" x="170" y="154">did it work? unknown</text>
+<path class="ln amber" d="M53 184H285" marker-end="url(#idempotency-amber)"/>
+<text class="s" x="176" y="177">same request again</text>
+<circle class="dot amber" cx="53" cy="184" r="10"/>
+<text class="n" x="53" y="188">3</text>
+<path class="ln green" d="M287 218H55" marker-end="url(#idempotency-green)"/>
+<text class="s" x="176" y="211">same result, no second change</text>
+<circle class="dot green" cx="287" cy="218" r="10"/>
+<text class="n" x="287" y="222">4</text>
+</svg>

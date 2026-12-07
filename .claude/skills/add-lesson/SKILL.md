@@ -23,6 +23,7 @@ If the chapter is unclear, ask. Today's date is the user's local date (Singapore
    - `points`: 3–5 full sentences, each one self-contained fact or rule.
    - `trade`: when to use it and when not, how it differs from the concepts it is easily confused with, and which principles it relates to.
    - `code`: a short Java example (Spring where natural), only when code clarifies the idea.
+   - Diagram: when the concept is a sequence of steps or a path between parts, draw `<id>.svg` beside the concept file (see README "Diagrams"; copy the classes of an existing one, viewBox 340 wide). Draw only what the points and trade-offs say. If it has numbered badges, `steps` must describe that sequence, one string per number. Check it by eye in light and dark.
    - `test`: a scenario-style self-test question that needs reasoning, not recall of a definition. `answer`: 1–3 sentences.
    - `questions`: 2–3 multiple-choice questions. Scenarios, "X vs Y", and trade-offs. 4 options, all plausible, similar length. Vary the `correct` index. `explanation` says why the answer is right and why the tempting wrong one is wrong.
 3. **Stay faithful to the notes.** Don't invent claims the notes don't support. If something in the notes looks wrong, say so to the user instead of silently fixing or copying it.

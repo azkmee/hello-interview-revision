@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 232" role="img" aria-label="SSE: one request, then many messages on one response">
+<defs><marker id="sse-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="sse-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="sse-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="sse-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="sse-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box blue" x="8" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="53" y="30">Client</text>
+<rect class="box green" x="242" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="287" y="30">Server</text>
+<path class="ln grey dash" d="M53 42V224"/>
+<path class="ln grey dash" d="M287 42V224"/>
+<path class="ln blue" d="M53 76H285" marker-end="url(#sse-blue)"/>
+<text class="s" x="176" y="69">one request</text>
+<circle class="dot blue" cx="53" cy="76" r="10"/>
+<text class="n" x="53" y="80">1</text>
+<rect class="band" x="58" y="94" width="224" height="124" rx="8"/>
+<text class="t small" x="170" y="112">one response, kept open</text>
+<path class="ln green" d="M287 140H55" marker-end="url(#sse-green)"/>
+<text class="s" x="176" y="133">message 1</text>
+<path class="ln green" d="M287 172H55" marker-end="url(#sse-green)"/>
+<text class="s" x="176" y="165">message 2</text>
+<path class="ln green" d="M287 204H55" marker-end="url(#sse-green)"/>
+<text class="s" x="176" y="197">message 3</text>
+<circle class="dot green" cx="287" cy="140" r="10"/>
+<text class="n" x="287" y="144">2</text>
+</svg>

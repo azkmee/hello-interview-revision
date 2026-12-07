@@ -79,7 +79,20 @@ for (const dir of readdirSync(CONTENT).sort()) {
     if (!isStr(c.answer)) err(file, "answer missing");
     if (!Array.isArray(c.questions)) err(file, "questions must be a list (can be empty)");
     else c.questions.forEach((q, i) => checkQuestion(file, q, `questions[${i}]`, false));
-    concepts.push({ ...c, chapter: dir, questions: Array.isArray(c.questions) ? c.questions : [] });
+    // Optional illustration: <id>.svg beside the concept, inlined into the page so it follows the theme.
+    // Numbered badges (<text class="n">) must match the card's written `steps`.
+    const svgFile = join(path, `${c.id}.svg`);
+    const diagram = existsSync(svgFile) ? readFileSync(svgFile, "utf8") : undefined;
+    if (c.steps !== undefined && !isStrArr(c.steps)) err(file, "steps must be a non-empty list of strings");
+    if (diagram !== undefined) {
+      if (!diagram.startsWith("<svg")) err(svgFile, "must start with <svg");
+      if (/<(script|style|foreignObject|image|use|a)\b|\son\w+\s*=|href\s*=/i.test(diagram))
+        err(svgFile, "scripts, styles, links and embedded content are not allowed");
+      const nums = [...new Set([...diagram.matchAll(/<text class="n"[^>]*>(\d+)</g)].map((m) => Number(m[1])))].sort((x, y) => x - y);
+      const want = (Array.isArray(c.steps) ? c.steps : []).map((_, i) => i + 1);
+      if (nums.join() !== want.join()) err(svgFile, `numbers in the diagram [${nums}] must match the card's steps [${want}]`);
+    } else if (c.steps !== undefined) err(file, "steps need a diagram");
+    concepts.push({ ...c, diagram, chapter: dir, questions: Array.isArray(c.questions) ? c.questions : [] });
   }
 }
 
