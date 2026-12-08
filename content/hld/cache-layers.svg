@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 402" role="img" aria-label="The four places to cache, who shares each one, and the path to the database">
+<defs><marker id="cache-layers-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-layers-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-layers-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-layers-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-layers-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box blue" x="60" y="8" width="140" height="46" rx="9"/>
+<text class="t" x="130.0" y="28">Client</text>
+<text class="small" x="130.0" y="45">browser / app</text>
+<path class="ln grey" d="M130 54V80" marker-end="url(#cache-layers-grey)"/>
+<rect class="box amber" x="60" y="82" width="140" height="46" rx="9"/>
+<text class="t" x="130.0" y="102">CDN</text>
+<text class="small" x="130.0" y="119">near the user</text>
+<path class="ln grey" d="M130 128V160" marker-end="url(#cache-layers-grey)"/>
+<rect class="box grey" x="20" y="162" width="220" height="86" rx="9"/>
+<text class="t" x="130" y="181">App server</text>
+<rect class="box green" x="60" y="192" width="140" height="46" rx="9"/>
+<text class="t" x="130.0" y="212">In-process</text>
+<text class="small" x="130.0" y="229">its own memory</text>
+<path class="ln grey" d="M130 248V272" marker-end="url(#cache-layers-grey)"/>
+<rect class="box red" x="60" y="274" width="140" height="46" rx="9"/>
+<text class="t" x="130.0" y="294">External cache</text>
+<text class="small" x="130.0" y="311">Redis, shared</text>
+<path class="ln grey" d="M130 320V346" marker-end="url(#cache-layers-grey)"/>
+<rect class="box grey" x="60" y="348" width="140" height="46" rx="9"/>
+<text class="t" x="130.0" y="368">Database</text>
+<text class="small" x="130.0" y="385">miss ends here</text>
+<circle class="dot blue" cx="60" cy="31" r="10"/>
+<text class="n" x="60" y="35">1</text>
+<circle class="dot amber" cx="60" cy="105" r="10"/>
+<text class="n" x="60" y="109">2</text>
+<circle class="dot green" cx="60" cy="215" r="10"/>
+<text class="n" x="60" y="219">3</text>
+<circle class="dot red" cx="60" cy="297" r="10"/>
+<text class="n" x="60" y="301">4</text>
+<text class="small" x="248" y="28" style="text-anchor:start">one per user</text>
+<text class="small" x="248" y="44" style="text-anchor:start">no network</text>
+<text class="small" x="248" y="102" style="text-anchor:start">shared by</text>
+<text class="small" x="248" y="118" style="text-anchor:start">nearby users</text>
+<text class="small" x="248" y="212" style="text-anchor:start">one copy per</text>
+<text class="small" x="248" y="228" style="text-anchor:start">app instance</text>
+<text class="small" x="248" y="294" style="text-anchor:start">one for all</text>
+<text class="small" x="248" y="310" style="text-anchor:start">instances</text>
+</svg>

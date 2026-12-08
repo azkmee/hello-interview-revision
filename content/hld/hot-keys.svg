@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 246" role="img" aria-label="Three ways to protect against a hot key">
+<defs><marker id="hot-keys-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="hot-keys-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="hot-keys-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="hot-keys-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="hot-keys-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box blue" x="100" y="8" width="140" height="46" rx="9"/>
+<text class="t" x="170.0" y="28">Requests</text>
+<text class="small" x="170.0" y="45">one popular key</text>
+<path class="ln blue" d="M170 54V94" marker-end="url(#hot-keys-blue)"/>
+<rect class="box amber" x="100" y="96" width="140" height="46" rx="9"/>
+<text class="t" x="170.0" y="116">App server</text>
+<text class="small" x="170.0" y="133">local copy</text>
+<path class="ln grey" d="M140 142L62 190" marker-end="url(#hot-keys-grey)"/>
+<path class="ln grey" d="M170 142V190" marker-end="url(#hot-keys-grey)"/>
+<path class="ln grey" d="M200 142L278 190" marker-end="url(#hot-keys-grey)"/>
+<rect class="box green" x="14" y="192" width="96" height="46" rx="9"/>
+<text class="t" x="62.0" y="212">Replica 1</text>
+<text class="small" x="62.0" y="229">same key</text>
+<rect class="box green" x="122" y="192" width="96" height="46" rx="9"/>
+<text class="t" x="170.0" y="212">Replica 2</text>
+<text class="small" x="170.0" y="229">same key</text>
+<rect class="box green" x="230" y="192" width="96" height="46" rx="9"/>
+<text class="t" x="278.0" y="212">Replica 3</text>
+<text class="small" x="278.0" y="229">same key</text>
+<circle class="dot red" cx="170" cy="74" r="10"/>
+<text class="n" x="170" y="78">1</text>
+<circle class="dot amber" cx="100" cy="119" r="10"/>
+<text class="n" x="100" y="123">2</text>
+<circle class="dot green" cx="116" cy="172" r="10"/>
+<text class="n" x="116" y="176">3</text>
+</svg>

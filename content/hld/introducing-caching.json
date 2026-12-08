@@ -1,0 +1,41 @@
+{
+  "id": "introducing-caching",
+  "topic": "Caching",
+  "title": "How to introduce caching",
+  "order": 10,
+  "added": "2026-12-08",
+  "points": [
+    "First identify the bottleneck, and confirm that caching actually addresses it.",
+    "Second, decide what to cache.",
+    "Third, choose the caching architecture, such as cache-aside or write-through.",
+    "Fourth, choose the eviction policy.",
+    "Finally, address the downsides of the added complexity, such as stampedes, stale data and hot keys."
+  ],
+  "trade": "Use this order in a system design interview: it shows the cache solves a stated problem rather than being added by habit. If there is no measured or expected bottleneck, leave caching out (KISS and YAGNI).",
+  "test": "In an interview you are about to say 'add Redis'. What should you have said first, and what should follow?",
+  "answer": "First name the bottleneck. Then say what you will cache, which pattern and eviction policy you will use, and how you will handle the problems it introduces.",
+  "questions": [
+    {
+      "question": "What is the first step before adding a cache?",
+      "options": [
+        "Pick an eviction policy",
+        "Identify the bottleneck",
+        "Choose cache-aside",
+        "Size the Redis cluster"
+      ],
+      "correct": 1,
+      "explanation": "Without a known problem you cannot tell what to cache or whether it helped."
+    },
+    {
+      "question": "After choosing what to cache, the pattern and eviction, what remains?",
+      "options": [
+        "Remove the database",
+        "Cache every remaining table",
+        "Increase all TTLs",
+        "Handle the downsides of the complexity"
+      ],
+      "correct": 3,
+      "explanation": "A cache brings staleness, stampedes and hot keys that need a plan."
+    }
+  ]
+}

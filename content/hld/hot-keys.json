@@ -1,0 +1,46 @@
+{
+  "id": "hot-keys",
+  "topic": "Caching",
+  "title": "Hot keys",
+  "order": 9,
+  "added": "2026-12-08",
+  "points": [
+    "A hot key is a single cache key that receives a very large share of the traffic.",
+    "It can overload the one cache node that holds it, even though every request is a hit.",
+    "Replicating the hot key across several nodes spreads its reads.",
+    "A local fallback, such as an in-process copy on each app server, answers many requests without calling the shared cache.",
+    "Rate limiting caps how many requests can hit the key."
+  ],
+  "trade": "Replication and local copies add more places to keep up to date, so they widen consistency problems. Rate limiting protects the system but rejects or delays some users. Versus a stampede: a hot key is heavy traffic on the cache, not a burst of misses on the database.",
+  "steps": [
+    "Rate limiting caps the requests for the key.",
+    "Each app server answers from a local copy when it can.",
+    "The remaining reads are spread across replicas of the hot key."
+  ],
+  "test": "A celebrity's post drives one Redis node to 100% CPU while the others are idle. Adding more nodes with different keys does not help. Why, and what would?",
+  "answer": "All the traffic is for one key on one node. Replicate that key, keep a short-lived copy in each app server, or rate limit the requests.",
+  "questions": [
+    {
+      "question": "Why doesn't adding cache shards alone fix a hot key?",
+      "options": [
+        "Shards cannot hold popular keys",
+        "Every shard must miss first",
+        "The one key still lives on one node",
+        "Sharding disables eviction"
+      ],
+      "correct": 2,
+      "explanation": "Sharding spreads different keys, not requests for the same key. Replicas do that."
+    },
+    {
+      "question": "What does an in-process fallback copy cost you?",
+      "options": [
+        "Every read needs two network hops",
+        "The copies can be stale",
+        "The database takes all reads",
+        "The key can no longer expire"
+      ],
+      "correct": 1,
+      "explanation": "Each instance holds its own copy. It removes a network hop, not adds one."
+    }
+  ]
+}

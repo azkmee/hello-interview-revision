@@ -1,0 +1,57 @@
+{
+  "id": "cache-layers",
+  "topic": "Caching",
+  "title": "Where to cache",
+  "order": 1,
+  "added": "2026-12-08",
+  "points": [
+    "Client-side caching keeps data in the browser or app itself, so a hit needs no network call at all.",
+    "A CDN caches content on servers close to users, which suits static files such as images, video and scripts.",
+    "In-process caching keeps data in the application server's own memory, which is very fast but each instance holds its own copy.",
+    "An external cache such as Redis or Memcached is a separate service that all application instances share, at the cost of a network hop."
+  ],
+  "trade": "The external cache is the usual default for backend data. Add a CDN for static or media content served worldwide, client-side caching to avoid repeat requests, and in-process caching for small, very hot, rarely changing data. The closer the cache is to the user, the faster the hit but the harder it is to invalidate.",
+  "steps": [
+    "Client side: the browser or app already has the data, so no request leaves the device.",
+    "CDN: a server near the user answers, mostly for static files.",
+    "In-process: the app server answers from its own memory.",
+    "External: all app instances ask a shared cache service before the database."
+  ],
+  "test": "Ten app instances each cache the feature flags in their own memory. A flag is changed. What problem appears, and what would a shared cache change?",
+  "answer": "Each instance keeps its own copy, so they can disagree until each one expires or reloads it. A shared external cache gives one copy to update, at the cost of a network hop.",
+  "questions": [
+    {
+      "question": "Which cache is best for product images requested by users around the world?",
+      "options": [
+        "An in-process cache",
+        "An external Redis cache",
+        "A CDN",
+        "A database index"
+      ],
+      "correct": 2,
+      "explanation": "A CDN serves the file from near the user. Redis would still make every request travel to your region."
+    },
+    {
+      "question": "What is the main difference between an in-process and an external cache?",
+      "options": [
+        "External is shared by all instances; in-process is per instance",
+        "External is faster; in-process survives restarts",
+        "External holds static files; in-process holds queries",
+        "External lives in the browser; in-process on the server"
+      ],
+      "correct": 0,
+      "explanation": "Sharing is the key difference. In-process is the faster one because there is no network hop."
+    },
+    {
+      "question": "Where does a cache hit avoid the network completely?",
+      "options": [
+        "CDN edge",
+        "External cache",
+        "Load balancer",
+        "Client-side cache"
+      ],
+      "correct": 3,
+      "explanation": "The data is already on the user's device. A CDN is closer than your servers but still a network call."
+    }
+  ]
+}

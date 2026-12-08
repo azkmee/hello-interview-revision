@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300" role="img" aria-label="Cache-aside read on a miss">
+<defs><marker id="cache-aside-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-aside-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-aside-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-aside-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-aside-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box blue" x="8" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="53.0" y="30">App</text>
+<path class="ln grey dash" d="M53 42V292"/>
+<rect class="box amber" x="125" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="170.0" y="30">Cache</text>
+<path class="ln grey dash" d="M170 42V292"/>
+<rect class="box green" x="242" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="287.0" y="30">Database</text>
+<path class="ln grey dash" d="M287 42V292"/>
+<path class="ln blue" d="M53 76H168" marker-end="url(#cache-aside-blue)"/>
+<text class="small" x="117.5" y="69">get</text>
+<circle class="dot blue" cx="53" cy="76" r="10"/>
+<text class="n" x="53" y="80">1</text>
+<path class="ln red dash" d="M170 122H55" marker-end="url(#cache-aside-red)"/>
+<text class="small" x="105.5" y="115">miss</text>
+<circle class="dot red" cx="170" cy="122" r="10"/>
+<text class="n" x="170" y="126">2</text>
+<path class="ln blue" d="M53 168H285" marker-end="url(#cache-aside-blue)"/>
+<text class="small" x="111" y="161">read</text>
+<circle class="dot blue" cx="53" cy="168" r="10"/>
+<text class="n" x="53" y="172">3</text>
+<path class="ln green dash" d="M287 214H55" marker-end="url(#cache-aside-green)"/>
+<text class="small" x="111" y="207">row</text>
+<circle class="dot green" cx="287" cy="214" r="10"/>
+<text class="n" x="287" y="218">4</text>
+<path class="ln amber" d="M53 260H168" marker-end="url(#cache-aside-amber)"/>
+<text class="small" x="117.5" y="253">put</text>
+<circle class="dot amber" cx="53" cy="260" r="10"/>
+<text class="n" x="53" y="264">5</text>
+</svg>

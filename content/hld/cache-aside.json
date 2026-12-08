@@ -1,0 +1,48 @@
+{
+  "id": "cache-aside",
+  "topic": "Caching",
+  "title": "Cache-aside (lazy loading)",
+  "order": 2,
+  "added": "2026-12-08",
+  "points": [
+    "In cache-aside the application itself talks to both the cache and the database.",
+    "On a read it checks the cache first, and on a miss it reads the database, stores the result in the cache and returns it.",
+    "Only data that is actually requested gets cached, so the first request for each item is slow.",
+    "A write to the database leaves the old cached value in place unless it is removed or expires."
+  ],
+  "trade": "The usual default for read-heavy workloads. Versus read-through: the application does the loading here, while in read-through the cache does. Versus write-through: cache-aside fills on reads, not on writes, so data can be stale.",
+  "code": "User getUser(String id) {\n    User user = cache.get(id);\n    if (user == null) {              // miss\n        user = repository.findById(id);\n        cache.put(id, user, Duration.ofMinutes(10));\n    }\n    return user;\n}",
+  "steps": [
+    "The app asks the cache.",
+    "The cache reports a miss.",
+    "The app reads the database.",
+    "The database returns the row.",
+    "The app stores it in the cache for next time."
+  ],
+  "test": "A cache-aside app updates a user's name in the database only. What do readers see, and how would you fix it?",
+  "answer": "They keep getting the old name from the cache until it expires. Delete the cache entry after the database write, or give it a short TTL.",
+  "questions": [
+    {
+      "question": "In cache-aside, who loads data into the cache after a miss?",
+      "options": [
+        "The cache itself",
+        "The application",
+        "The database",
+        "A background flush job"
+      ],
+      "correct": 1,
+      "explanation": "The app reads the database and fills the cache. If the cache loads it for you, that is read-through."
+    },
+    {
+      "question": "What is a downside of lazy loading?",
+      "options": [
+        "Unused data fills the cache",
+        "Writes wait for the cache",
+        "The first read of each item is a miss",
+        "Writes can be lost on a crash"
+      ],
+      "correct": 2,
+      "explanation": "Nothing is cached until asked for. Lost writes are the write-behind risk."
+    }
+  ]
+}

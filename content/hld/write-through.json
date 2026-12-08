@@ -1,0 +1,46 @@
+{
+  "id": "write-through",
+  "topic": "Caching",
+  "title": "Write-through",
+  "order": 4,
+  "added": "2026-12-08",
+  "points": [
+    "In write-through a write goes to the cache, which writes it to the database before the write is confirmed.",
+    "The cache and database are updated together, so later reads find fresh data.",
+    "Writes are slower because they wait for both.",
+    "The cache can fill with data that is written but never read."
+  ],
+  "trade": "Use when reads must see recent data and slower writes are acceptable. Versus write-behind: write-through waits for the database, so it is safer but slower. A failure between the two updates can still leave them different.",
+  "steps": [
+    "The app writes to the cache.",
+    "The cache writes to the database.",
+    "The database confirms.",
+    "Only then is the write confirmed to the app."
+  ],
+  "test": "A profile page must show an edit immediately after saving. Which write pattern helps, and what is the price?",
+  "answer": "Write-through, because the cache is updated as part of the write. Each write is slower since it waits for both the cache and the database.",
+  "questions": [
+    {
+      "question": "What is the main cost of write-through?",
+      "options": [
+        "Lost writes on a crash",
+        "Higher write latency",
+        "Stale reads for hours",
+        "Misses on all new data"
+      ],
+      "correct": 1,
+      "explanation": "The write waits for the database too. Losing buffered writes is the write-behind risk."
+    },
+    {
+      "question": "Which workload suits write-through best?",
+      "options": [
+        "Logs written constantly, rarely read",
+        "Counters updated thousands of times a second",
+        "Data read right after it is written",
+        "Static images that never change"
+      ],
+      "correct": 2,
+      "explanation": "Fresh data in the cache pays off when it is read soon. Rarely read logs would just fill the cache."
+    }
+  ]
+}

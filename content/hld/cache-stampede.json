@@ -1,0 +1,57 @@
+{
+  "id": "cache-stampede",
+  "topic": "Caching",
+  "title": "Cache stampede",
+  "order": 7,
+  "added": "2026-12-08",
+  "points": [
+    "A stampede happens when a popular cache entry expires and many requests miss at the same moment.",
+    "All of them go to the database for the same data, which can overload it.",
+    "Cache warming refreshes a popular entry before it expires, so requests do not see a miss.",
+    "Alternatively only one request is allowed to reload from the database while the others wait for the result."
+  ],
+  "trade": "Warming fits keys you know are popular. Single-request loading (request coalescing or a lock) protects any key but makes the others wait. Versus a hot key: a stampede is a burst on the database caused by a miss, while a hot key overloads the cache itself even when it hits.",
+  "code": "// only one thread loads a missing key; the others wait (per instance)\nUser user = caffeineCache.get(id, key -> repository.findById(key));",
+  "steps": [
+    "A popular entry expires.",
+    "Many requests miss at the same time.",
+    "Each one queries the database for the same data."
+  ],
+  "test": "The home page entry expires at noon under peak traffic and the database slows to a crawl. Why, and name two fixes.",
+  "answer": "Every request misses at once and queries the database for the same thing. Refresh the entry before it expires, or let only one request reload it while the rest wait.",
+  "questions": [
+    {
+      "question": "What triggers a cache stampede?",
+      "options": [
+        "A popular entry expiring",
+        "A cache with too much memory",
+        "A write-behind flush",
+        "One user reading many keys"
+      ],
+      "correct": 0,
+      "explanation": "Many concurrent misses on one key hit the database together."
+    },
+    {
+      "question": "With only one request allowed to reload, what do the other requests do?",
+      "options": [
+        "Query the database as well",
+        "Wait for it to fill the cache",
+        "Write their own copy to the cache",
+        "Evict the other popular keys"
+      ],
+      "correct": 1,
+      "explanation": "The point is a single database call. Querying as well is the stampede itself."
+    },
+    {
+      "question": "Which fix avoids the miss altogether for a known popular key?",
+      "options": [
+        "Shorten the TTL",
+        "Let one request reload it",
+        "Warm the cache before it expires",
+        "Switch eviction to FIFO"
+      ],
+      "correct": 2,
+      "explanation": "Warming keeps the entry present. One-request reload limits the damage of a miss but a miss still happens."
+    }
+  ]
+}

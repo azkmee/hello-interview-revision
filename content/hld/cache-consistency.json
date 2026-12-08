@@ -1,0 +1,45 @@
+{
+  "id": "cache-consistency",
+  "topic": "Caching",
+  "title": "Cache consistency",
+  "order": 8,
+  "added": "2026-12-08",
+  "points": [
+    "The cache and the database are separate copies, so they can disagree.",
+    "Between a write to the database and the update of the cache, readers can get the old value.",
+    "That window is a period of data inconsistency.",
+    "Removing the cache entry after a write, or giving entries a short TTL, shortens how long stale data is served."
+  ],
+  "trade": "Decide how stale each kind of data may be. A like count can lag for a while, but a bank balance or remaining stock may need to be read from the database. Write-through narrows the window at the cost of slower writes; write-behind inverts it, leaving the database behind the cache.",
+  "steps": [
+    "A write updates the database.",
+    "Before the cache is updated, a read gets the old value from the cache.",
+    "The cache entry is updated or removed, and the inconsistency ends."
+  ],
+  "test": "A user changes their price listing, refreshes, and still sees the old price. The database is correct. What happened?",
+  "answer": "The cache still held the old value in the window after the database write. Delete or update the entry on write, or accept the delay up to its TTL.",
+  "questions": [
+    {
+      "question": "When does a cache-aside system serve stale data?",
+      "options": [
+        "Before any data has been cached",
+        "When the cache is empty after a restart",
+        "When a read misses and loads the DB",
+        "After a DB write, before the cache is updated"
+      ],
+      "correct": 3,
+      "explanation": "The old copy is still in the cache. A miss reads the database and so gets the current value."
+    },
+    {
+      "question": "Which data can most safely tolerate a stale cache?",
+      "options": [
+        "A post's like count",
+        "An account balance",
+        "Remaining seats",
+        "A revoked permission"
+      ],
+      "correct": 0,
+      "explanation": "A slightly old count does no harm. The others drive decisions that must be correct."
+    }
+  ]
+}

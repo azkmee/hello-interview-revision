@@ -1,0 +1,46 @@
+{
+  "id": "read-through",
+  "topic": "Caching",
+  "title": "Read-through",
+  "order": 3,
+  "added": "2026-12-08",
+  "points": [
+    "In read-through the application asks only the cache.",
+    "On a miss the cache itself loads the value from the database, stores it and returns it.",
+    "The loading logic lives in one place instead of being repeated in application code.",
+    "As with cache-aside, the first request for an item is slow and the cached value can become stale."
+  ],
+  "trade": "Use when you want simpler application code and your cache library or service supports loaders; CDNs work this way. Versus cache-aside: the same lazy filling, but the cache, not the application, talks to the database.",
+  "steps": [
+    "The app asks the cache.",
+    "On a miss, the cache reads the database.",
+    "The database returns the value and the cache keeps it.",
+    "The cache returns it to the app."
+  ],
+  "test": "Three services each hand-write the same 'check cache, read DB, fill cache' code. Which pattern removes the repetition, and what does it not solve?",
+  "answer": "Read-through, because the cache does the loading in one place. It does not by itself solve stale data or the slow first request.",
+  "questions": [
+    {
+      "question": "Read-through versus cache-aside: what changes?",
+      "options": [
+        "Data is written to the cache before any read",
+        "The database pushes changes to the cache",
+        "Reads skip the cache after a write",
+        "The cache, not the app, loads from the database"
+      ],
+      "correct": 3,
+      "explanation": "Only the responsibility for loading moves. Both still fill lazily on a miss."
+    },
+    {
+      "question": "Which of these behaves like a read-through cache?",
+      "options": [
+        "A CDN fetching a file from the origin on a miss",
+        "An app filling Redis after querying the database",
+        "A queue flushing buffered writes to a database",
+        "A service updating cache and database together"
+      ],
+      "correct": 0,
+      "explanation": "The user asks only the CDN and the CDN fetches. The app filling Redis is cache-aside."
+    }
+  ]
+}

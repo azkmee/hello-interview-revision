@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170" role="img" aria-label="An expired popular entry sends many requests to the database">
+<defs><marker id="cache-stampede-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-stampede-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-stampede-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-stampede-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cache-stampede-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box blue" x="8" y="60" width="90" height="46" rx="9"/>
+<text class="t" x="53.0" y="80">Requests</text>
+<text class="small" x="53.0" y="97">many</text>
+<rect class="box red" x="125" y="60" width="90" height="46" rx="9"/>
+<text class="t" x="170.0" y="80">Cache</text>
+<text class="small" x="170.0" y="97">expired</text>
+<rect class="box green" x="242" y="60" width="90" height="46" rx="9"/>
+<text class="t" x="287.0" y="80">Database</text>
+<text class="small" x="287.0" y="97">overload</text>
+<path class="ln blue" d="M98 71H123" marker-end="url(#cache-stampede-blue)"/>
+<path class="ln red" d="M215 71H240" marker-end="url(#cache-stampede-red)"/>
+<path class="ln blue" d="M98 83H123" marker-end="url(#cache-stampede-blue)"/>
+<path class="ln red" d="M215 83H240" marker-end="url(#cache-stampede-red)"/>
+<path class="ln blue" d="M98 95H123" marker-end="url(#cache-stampede-blue)"/>
+<path class="ln red" d="M215 95H240" marker-end="url(#cache-stampede-red)"/>
+<circle class="dot red" cx="170" cy="44" r="10"/>
+<text class="n" x="170" y="48">1</text>
+<circle class="dot blue" cx="111" cy="44" r="10"/>
+<text class="n" x="111" y="48">2</text>
+<circle class="dot red" cx="228" cy="44" r="10"/>
+<text class="n" x="228" y="48">3</text>
+<text class="small" x="170" y="138">Fix: refresh before expiry, or</text>
+<text class="small" x="170" y="156">let one request load it</text>
+</svg>

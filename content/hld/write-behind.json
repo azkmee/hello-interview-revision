@@ -1,0 +1,45 @@
+{
+  "id": "write-behind",
+  "topic": "Caching",
+  "title": "Write-behind (write-back)",
+  "order": 5,
+  "added": "2026-12-08",
+  "points": [
+    "In write-behind a write goes to the cache and is confirmed straight away.",
+    "The cache writes to the database later, asynchronously, often in batches.",
+    "Writes are fast and bursts are smoothed out before they reach the database.",
+    "If the cache fails before flushing, those writes are lost, and the database is behind in the meantime."
+  ],
+  "trade": "Use for high write rates where some loss is tolerable, such as view counters and metrics. Avoid it for payments or orders. Versus write-through: faster writes, weaker durability.",
+  "steps": [
+    "The app writes to the cache.",
+    "The cache confirms immediately.",
+    "Later, the cache writes the buffered changes to the database in a batch."
+  ],
+  "test": "A team uses write-behind for order payments to speed up checkout. What can go wrong?",
+  "answer": "A cache failure before the flush loses payments that were already confirmed to users. Use a synchronous durable write for data that must not be lost.",
+  "questions": [
+    {
+      "question": "What is the main risk of write-behind?",
+      "options": [
+        "Losing writes not yet flushed",
+        "Slower writes",
+        "Cache filling only on reads",
+        "Reads always missing"
+      ],
+      "correct": 0,
+      "explanation": "Confirmed data may exist only in the cache. Write speed is its advantage."
+    },
+    {
+      "question": "Which data fits write-behind best?",
+      "options": [
+        "Bank transfers",
+        "Password changes",
+        "Seat reservations",
+        "Video view counts"
+      ],
+      "correct": 3,
+      "explanation": "A few lost counts are tolerable and the write rate is high. The others must be durable at once."
+    }
+  ]
+}

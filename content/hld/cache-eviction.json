@@ -1,0 +1,52 @@
+{
+  "id": "cache-eviction",
+  "topic": "Caching",
+  "title": "Eviction: LRU, LFU, FIFO, TTL",
+  "order": 6,
+  "added": "2026-12-08",
+  "points": [
+    "LRU (least recently used) evicts the item untouched for longest: it suits most workloads, but one large scan can push out useful items.",
+    "LFU (least frequently used) evicts the item accessed least often: it protects steadily popular items, but costs more to track and old favourites can linger.",
+    "FIFO (first in, first out) evicts the oldest inserted item: it is very simple, but may throw out an item that is still popular.",
+    "TTL (time to live) expires an item after a set time: it limits how stale data can be, but items expire even if popular and many expiring together can overload the database."
+  ],
+  "trade": "LRU is the sensible default. Choose LFU when popularity is stable over time, and FIFO only when simplicity matters more than hit rate. TTL is about freshness rather than space, so it is usually combined with one of the others.",
+  "code": "// LRU in Java: access-ordered LinkedHashMap\nMap<K, V> lru = new LinkedHashMap<>(16, 0.75f, true) {\n    protected boolean removeEldestEntry(Map.Entry<K, V> e) {\n        return size() > CAPACITY;\n    }\n};",
+  "test": "A nightly job reads every product once, and afterwards the hit rate on popular products drops. Which policy is likely in use, and what would resist this?",
+  "answer": "LRU: the scan makes rarely wanted products look recently used and pushes popular ones out. LFU resists it because one read does not make an item frequent.",
+  "questions": [
+    {
+      "question": "A few items stay popular for weeks while many others are read once. Which policy fits?",
+      "options": [
+        "FIFO",
+        "LFU",
+        "LRU",
+        "TTL alone"
+      ],
+      "correct": 1,
+      "explanation": "LFU keeps items by how often they are used. LRU can drop them after a burst of one-off reads."
+    },
+    {
+      "question": "Prices may be at most 60 seconds out of date. What do you need?",
+      "options": [
+        "LRU",
+        "LFU",
+        "TTL",
+        "FIFO"
+      ],
+      "correct": 2,
+      "explanation": "Only TTL bounds age. The others decide what to drop when space runs out."
+    },
+    {
+      "question": "What is the weakness of FIFO?",
+      "options": [
+        "It needs a counter for every item",
+        "It never frees any space",
+        "It forces every item to expire together",
+        "It can evict an item that is still popular"
+      ],
+      "correct": 3,
+      "explanation": "FIFO ignores usage. Counters are the cost of LFU."
+    }
+  ]
+}

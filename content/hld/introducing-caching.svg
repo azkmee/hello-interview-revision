@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 290" role="img" aria-label="Five steps for introducing a cache, in order">
+<defs><marker id="introducing-caching-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="introducing-caching-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="introducing-caching-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="introducing-caching-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="introducing-caching-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box red" x="70" y="8" width="200" height="34" rx="9"/>
+<text class="t" x="170.0" y="30">Find the bottleneck</text>
+<path class="ln grey" d="M170 42V66" marker-end="url(#introducing-caching-grey)"/>
+<rect class="box blue" x="70" y="68" width="200" height="34" rx="9"/>
+<text class="t" x="170.0" y="90">Decide what to cache</text>
+<path class="ln grey" d="M170 102V126" marker-end="url(#introducing-caching-grey)"/>
+<rect class="box amber" x="70" y="128" width="200" height="34" rx="9"/>
+<text class="t" x="170.0" y="150">Choose the architecture</text>
+<path class="ln grey" d="M170 162V186" marker-end="url(#introducing-caching-grey)"/>
+<rect class="box green" x="70" y="188" width="200" height="34" rx="9"/>
+<text class="t" x="170.0" y="210">Choose eviction</text>
+<path class="ln grey" d="M170 222V246" marker-end="url(#introducing-caching-grey)"/>
+<rect class="box grey" x="70" y="248" width="200" height="34" rx="9"/>
+<text class="t" x="170.0" y="270">Handle the downsides</text>
+</svg>
