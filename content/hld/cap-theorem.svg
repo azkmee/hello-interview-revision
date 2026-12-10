@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" role="img" aria-label="A partition between two nodes forces a choice between consistency and availability">
+<defs><marker id="cap-theorem-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cap-theorem-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cap-theorem-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cap-theorem-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="cap-theorem-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box blue" x="40" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="85" y="30">Client</text>
+<rect class="box blue" x="210" y="8" width="90" height="34" rx="9"/>
+<text class="t" x="255" y="30">Client</text>
+<rect class="box green" x="40" y="106" width="90" height="34" rx="9"/>
+<text class="t" x="85" y="128">Node A</text>
+<rect class="box green" x="210" y="106" width="90" height="34" rx="9"/>
+<text class="t" x="255" y="128">Node B</text>
+<path class="ln blue" d="M85 42V104" marker-end="url(#cap-theorem-blue)"/>
+<text class="small" x="119" y="78">write</text>
+<circle class="dot blue" cx="85" cy="60" r="10"/>
+<text class="n" x="85" y="64">1</text>
+<path class="ln red dash" d="M130 123H210"/>
+<path class="ln red" d="M163 116L177 130M177 116L163 130"/>
+<text class="small" x="170" y="104">partition</text>
+<circle class="dot red" cx="144" cy="123" r="10"/>
+<text class="n" x="144" y="127">2</text>
+<path class="ln blue" d="M255 42V104" marker-end="url(#cap-theorem-blue)"/>
+<text class="small" x="227" y="78">read</text>
+<circle class="dot blue" cx="255" cy="60" r="10"/>
+<text class="n" x="255" y="64">3</text>
+<path class="ln grey" d="M255 140L100 176" marker-end="url(#cap-theorem-grey)"/>
+<path class="ln grey" d="M255 140V174" marker-end="url(#cap-theorem-grey)"/>
+<rect class="box amber" x="20" y="178" width="140" height="34" rx="9"/>
+<text class="t" x="90" y="200">C: error or wait</text>
+<rect class="box amber" x="185" y="178" width="140" height="34" rx="9"/>
+<text class="t" x="255" y="200">A: old value</text>
+</svg>

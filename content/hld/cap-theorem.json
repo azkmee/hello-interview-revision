@@ -1,0 +1,45 @@
+{
+  "id": "cap-theorem",
+  "topic": "CAP Theorem",
+  "title": "CAP theorem",
+  "order": 1,
+  "added": "2026-12-10",
+  "points": [
+    "Consistency means every read sees the latest write.",
+    "Availability means every request gets a response, even if the data in it is not the latest.",
+    "Partition tolerance means the system keeps working when a network failure stops some nodes from reaching each other.",
+    "Partitions can happen in any distributed system, so when one does, you choose between consistency and availability."
+  ],
+  "trade": "CAP is not a free pick of two out of three: a system spread over a network has to cope with partitions, and the real choice is what it does during one. When the network is healthy it can offer both. Consistency here means reads are up to date, which is not the same as the C in ACID (the data obeys the database's rules).",
+  "steps": [
+    "A client writes a new value to node A.",
+    "A partition stops node A from copying it to node B.",
+    "A client reads from node B, which must either refuse or wait (consistency) or return the old value (availability)."
+  ],
+  "test": "A database has replicas in two regions and the link between them fails. A user writes in one region, then another user reads in the other. What are the system's options?",
+  "answer": "Refuse or delay the request until the replicas can sync, which keeps consistency, or answer with the old value, which keeps availability. It cannot do both while the partition lasts.",
+  "questions": [
+    {
+      "question": "What does the CAP theorem force you to decide?",
+      "options": [
+        "Which two features to drop when traffic is high",
+        "Whether to stay consistent or available during a partition",
+        "Whether to scale vertically or horizontally",
+        "How to prevent partitions from ever happening"
+      ],
+      "correct": 1,
+      "explanation": "The choice applies while nodes cannot reach each other. Partitions cannot be ruled out, so preventing them is not an option you can design around."
+    },
+    {
+      "question": "During a partition a replica rejects reads because it may be out of date. Which has it chosen?",
+      "options": [
+        "Availability over consistency",
+        "Availability over partition tolerance",
+        "Consistency over availability",
+        "Consistency over partition tolerance"
+      ],
+      "correct": 2,
+      "explanation": "It gives up responding so that it never returns old data. It is still coping with the partition, so partition tolerance is not what it traded away."
+    }
+  ]
+}

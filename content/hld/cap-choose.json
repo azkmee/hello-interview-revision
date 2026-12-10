@@ -1,0 +1,40 @@
+{
+  "id": "cap-choose",
+  "topic": "CAP Theorem",
+  "title": "Choosing consistency or availability",
+  "order": 2,
+  "added": "2026-12-10",
+  "points": [
+    "Choose consistency when it is important that a read returns up-to-date data.",
+    "Designs that favour consistency include keeping the data on a single node and using distributed transactions across nodes.",
+    "Choose availability when it is important to always get the data and acceptable for it to be slightly old.",
+    "Designs that favour availability include multiple replicas and change data capture (CDC), which passes changes on to other copies after the write."
+  ],
+  "trade": "Ask what goes wrong if a user sees old data. A bank balance or remaining stock needs consistency; a like count or a profile description can usually lag. Consistency costs slower or refused requests, and a single node is also a single point of failure. Availability costs stale reads, much like cache consistency, where the cache and database can briefly disagree. One system can choose differently for different data.",
+  "test": "You are designing a ticket booking site with event descriptions and seat reservations. Which should favour consistency and which availability?",
+  "answer": "Seat reservations favour consistency, since a stale read could sell one seat twice. Event descriptions favour availability, served from replicas where a short delay does no harm.",
+  "questions": [
+    {
+      "question": "Which feature should favour consistency over availability?",
+      "options": [
+        "The view count on a video",
+        "The list of recommended posts",
+        "The profile photo of a user",
+        "The remaining stock at checkout"
+      ],
+      "correct": 3,
+      "explanation": "Old stock numbers lead to overselling. The others can be briefly out of date without harm, so it is better to keep serving them."
+    },
+    {
+      "question": "A product catalogue must stay readable and may lag by a few seconds. Which design fits?",
+      "options": [
+        "Replicas kept up to date through change data capture",
+        "A distributed transaction across every copy",
+        "A single database node holding the only copy",
+        "Rejecting reads until all copies agree"
+      ],
+      "correct": 0,
+      "explanation": "Replicas keep answering reads and CDC brings them up to date afterwards. A single node is consistent but leaves nothing to read from if it fails."
+    }
+  ]
+}
