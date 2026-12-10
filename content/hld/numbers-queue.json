@@ -1,0 +1,40 @@
+{
+  "id": "numbers-queue",
+  "topic": "Numbers to Know",
+  "title": "Numbers to know: message queues",
+  "order": 3,
+  "added": "2026-12-10",
+  "points": [
+    "One broker handles up to about 1 million messages per second.",
+    "Latency is about 1–5ms within a region.",
+    "Messages from 1KB to 10MB are handled efficiently.",
+    "A broker can store up to about 50TB, and messages can be retained for weeks to months."
+  ],
+  "trade": "These are upper-end, per-broker figures for design estimates. A queue's throughput is far higher than a database's single-node write limit of 10k–20k TPS, so check that whatever consumes the messages can keep up. Very large payloads fall outside the efficient range.",
+  "test": "A system produces 100k events per second of 2KB each. Is one broker's throughput the problem, and what should you check next?",
+  "answer": "No, 100k per second is well within about 1 million. Check storage: 200MB per second is about 17TB a day, so a 50TB broker holds only about 3 days.",
+  "questions": [
+    {
+      "question": "Which payload falls outside what a message queue handles efficiently?",
+      "options": [
+        "A 2KB click event",
+        "A 100KB order record",
+        "A 5MB document",
+        "A 500MB video file"
+      ],
+      "correct": 3,
+      "explanation": "The efficient range is about 1KB to 10MB. The other payloads are inside it."
+    },
+    {
+      "question": "Events must be kept for replay for one month. Is that realistic for a message queue?",
+      "options": [
+        "No, messages vanish once they are read",
+        "Yes, retention of weeks to months is normal",
+        "No, retention is limited to a few minutes",
+        "Yes, but only for messages under 1KB"
+      ],
+      "correct": 1,
+      "explanation": "Retention of weeks to months is within normal figures, provided the broker has the storage for it."
+    }
+  ]
+}

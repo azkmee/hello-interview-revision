@@ -1,0 +1,41 @@
+{
+  "id": "numbers-cache",
+  "topic": "Numbers to Know",
+  "title": "Numbers to know: caching",
+  "order": 1,
+  "added": "2026-12-10",
+  "points": [
+    "Memory-optimized instances offer up to about 1TB of memory.",
+    "Reads take under 1ms within the same region.",
+    "Writes take under 1ms within the same availability zone (AZ), and 1–2ms across AZs in the same region for an optimized system.",
+    "One in-memory cache instance, such as on ElastiCache, handles about 100k–200k transactions per second (TPS).",
+    "Consider scaling when the dataset approaches 1TB, throughput reaches about 100k TPS, or reads must consistently take under 0.5ms."
+  ],
+  "trade": "These are rough figures for design estimates, not guarantees, and they depend on the hardware and setup. Check your own numbers against them before adding cache nodes: if the data and traffic fit comfortably on one instance, sharding the cache only adds complexity.",
+  "test": "You expect 300GB of cached data and 40k TPS at peak, with reads under 2ms. Do you need to scale the cache beyond one instance for capacity?",
+  "answer": "No. The data is well under 1TB, the load is well under 100k TPS, and the latency target is within what one instance gives. Replicas may still be wanted for availability.",
+  "questions": [
+    {
+      "question": "Which requirement is the strongest reason to scale a single cache instance?",
+      "options": [
+        "A 200GB dataset",
+        "A peak of 20k TPS",
+        "A read target of 5ms",
+        "A peak of 400k TPS"
+      ],
+      "correct": 3,
+      "explanation": "One instance handles about 100k–200k TPS, so 400k is beyond it. The other figures are comfortably within a single instance."
+    },
+    {
+      "question": "A cache write is replicated to another AZ in the same region. What latency should you estimate?",
+      "options": [
+        "1–2ms",
+        "10–15ms",
+        "50–100ms",
+        "Under 0.1ms"
+      ],
+      "correct": 0,
+      "explanation": "Crossing AZs in a region costs about 1–2ms in an optimized system. Under 1ms is the figure for staying in the same AZ."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "numbers-db",
+  "topic": "Numbers to Know",
+  "title": "Numbers to know: databases",
+  "order": 2,
+  "added": "2026-12-10",
+  "points": [
+    "Most databases store up to about 64TB, and Aurora supports up to 256TB.",
+    "Reads take about 1–5ms when cached and 5–30ms from disk, and commits take about 5–15ms on a high-performance single node.",
+    "A single node handles about 50k read TPS and 10k–20k write TPS.",
+    "A database supports about 5k–20k concurrent connections.",
+    "Consider sharding when data approaches 50TB, writes exceed 10k TPS, uncached reads must take under 5ms, data must be spread geographically, or backup and recovery become a problem."
+  ],
+  "trade": "Work out the numbers before proposing sharding, because one node goes a long way and sharding adds complexity. Writes hit their limit well before reads. A need for fast reads alone may be met by caching, where reads are under 1ms.",
+  "test": "A service stores 5TB, peaks at 3k write TPS and 20k read TPS, and 10ms reads are fine. A colleague proposes sharding. What do you say?",
+  "answer": "It is not needed. Storage, writes and reads are all well within a single node, so sharding would add complexity for no gain.",
+  "questions": [
+    {
+      "question": "Which workload gives the clearest reason to consider sharding?",
+      "options": [
+        "2TB of data and 2k write TPS",
+        "10TB of data and 40k write TPS",
+        "5TB of data and 30k read TPS",
+        "20TB of data and 5k write TPS"
+      ],
+      "correct": 1,
+      "explanation": "40k write TPS is well past what a single node handles (10k–20k). The others are within the storage, read and write figures."
+    },
+    {
+      "question": "An uncached read must always finish within 3ms. What does that tell you about a single database?",
+      "options": [
+        "It is fine, as disk reads take under 1ms",
+        "It is fine, as commits take under 3ms",
+        "It may not meet this, as disk reads take 5–30ms",
+        "It cannot work, as cached reads take 30ms"
+      ],
+      "correct": 2,
+      "explanation": "Disk reads are about 5–30ms, above the target. Cached reads are 1–5ms, but the requirement is about uncached data."
+    }
+  ]
+}
