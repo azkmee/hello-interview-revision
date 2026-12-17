@@ -1,0 +1,52 @@
+{
+  "id": "redis-rate-limit",
+  "topic": "Redis",
+  "title": "Redis for rate limiting",
+  "order": 6,
+  "added": "2026-12-16",
+  "points": [
+    "Rate limiting caps how many requests a user can make in a time window.",
+    "Redis does this by combining INCR and EXPIRE on a counter key per user.",
+    "INCR adds one to the counter on each request, and EXPIRE makes the counter disappear when the window ends.",
+    "When the counter goes above the limit, the request is rejected."
+  ],
+  "trade": "A shared counter in Redis limits a user across all app servers, while a counter in one server only sees that server's traffic. It protects the system but rejects some users. Versus a lock: a lock allows one holder at a time, while a counter allows up to a limit.",
+  "code": "Long n = redis.opsForValue().increment(\"rate:user:123\");\nif (n == 1) redis.expire(\"rate:user:123\", Duration.ofMinutes(1));\nif (n > 100) throw new TooManyRequests();",
+  "test": "You run 10 app servers and allow 100 requests per minute per user. Why keep the counter in Redis, and which commands?",
+  "answer": "Each server only sees part of the traffic, so the counter must be shared. Use INCR on a per-user key and EXPIRE so it resets after the window.",
+  "questions": [
+    {
+      "question": "Which commands build a basic rate limiter in Redis?",
+      "options": [
+        "INCR and EXPIRE",
+        "SET and DEL only",
+        "LPUSH and RPOP",
+        "GEOADD and GEOSEARCH"
+      ],
+      "correct": 0,
+      "explanation": "INCR counts requests and EXPIRE ends the window."
+    },
+    {
+      "question": "Why use Redis rather than a counter in each app server?",
+      "options": [
+        "Redis counters are faster",
+        "Servers cannot count",
+        "The counter is shared across all servers",
+        "Redis rejects the requests itself"
+      ],
+      "correct": 2,
+      "explanation": "Each server alone sees a fraction of the traffic. A shared counter sees all of it."
+    },
+    {
+      "question": "What does EXPIRE do in this pattern?",
+      "options": [
+        "Rejects the request",
+        "Makes the counter vanish when the window ends",
+        "Doubles the limit",
+        "Replicates the key"
+      ],
+      "correct": 1,
+      "explanation": "The counter resets because the key disappears."
+    }
+  ]
+}

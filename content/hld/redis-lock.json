@@ -1,0 +1,63 @@
+{
+  "id": "redis-lock",
+  "topic": "Redis",
+  "title": "Redis as a distributed lock",
+  "order": 4,
+  "added": "2026-12-16",
+  "points": [
+    "A distributed lock is a key in Redis that all clients check to see whether the lock is already acquired.",
+    "The lock is usually set with a TTL, so it expires on its own if the holder crashes.",
+    "A client that finds the key free acquires the lock, and the others know to wait or give up.",
+    "When releasing, the client must check that the lock has not expired and been acquired by someone else, and only then delete it.",
+    "Redis is a shared place that every client can reach, which is why it works as the common lock."
+  ],
+  "trade": "Use it when several app servers must not do the same work at once, such as a single job runner. An in-process lock only protects one server, while a Redis lock is shared by all. The TTL prevents a crashed holder from blocking everyone, but it means a slow holder can lose the lock. That is why the release check matters: without it, the client could delete a lock now held by another client.",
+  "test": "Server A acquires the lock with a TTL, runs slowly, the lock expires, and server B acquires it. Server A finishes and deletes the key. What goes wrong and what prevents it?",
+  "answer": "A deleted B's lock, so a third server could enter while B is still working. On release, A should check that the lock has not expired or been taken by someone else before deleting.",
+  "questions": [
+    {
+      "question": "Why does a distributed lock live in Redis rather than in a Java lock object?",
+      "options": [
+        "Java locks are slower",
+        "Redis locks never expire",
+        "All servers can check the same key",
+        "Redis can run code in the app"
+      ],
+      "correct": 2,
+      "explanation": "A Java lock only exists inside one process. A key in Redis is visible to every server."
+    },
+    {
+      "question": "What should a client check before releasing the lock?",
+      "options": [
+        "That the lock has not expired or been acquired by someone else",
+        "That the TTL is longer than a minute",
+        "That a secondary has a copy",
+        "That no other client is waiting"
+      ],
+      "correct": 0,
+      "explanation": "If the lock expired and another client acquired it, deleting would remove that client's lock."
+    },
+    {
+      "question": "Which situation needs a Redis lock rather than a synchronized block?",
+      "options": [
+        "Two threads in one JVM",
+        "Several app servers running the same scheduled job",
+        "A single-threaded script",
+        "One server with one request"
+      ],
+      "correct": 1,
+      "explanation": "A synchronized block only covers one JVM. Several servers need a shared lock."
+    },
+    {
+      "question": "Why is the lock usually set with a TTL?",
+      "options": [
+        "To make reads faster",
+        "To let other clients see the key",
+        "So a crashed holder does not block everyone forever",
+        "To replicate it to a secondary"
+      ],
+      "correct": 2,
+      "explanation": "The key expires by itself if the holder never releases it. The cost is that a slow holder can lose the lock."
+    }
+  ]
+}

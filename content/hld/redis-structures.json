@@ -1,0 +1,51 @@
+{
+  "id": "redis-structures",
+  "topic": "Redis",
+  "title": "Redis data structures",
+  "order": 1,
+  "added": "2026-12-16",
+  "points": [
+    "Redis is more than a key-value store of strings: its values can be several data structures.",
+    "Strings hold simple values, hashes hold objects (dictionaries of fields), lists hold ordered items, and sets hold unique items.",
+    "Sorted sets keep members ordered by a score and can act as priority queues.",
+    "Streams are append-only logs, and geospatial indexes store locations that can be searched by position."
+  ],
+  "trade": "Pick the structure that already does the work you need, such as a sorted set for ranking, instead of fetching data and sorting it in the application. Versus a plain cache of strings: structures let Redis do the operation on the server, but each one has its own commands and memory cost.",
+  "test": "You need the top 10 players by score and a list of nearby drivers. Which two Redis structures fit, instead of loading everything into the app?",
+  "answer": "A sorted set for the ranking by score, and a geospatial index for the nearby search. Both do the ordering or lookup inside Redis.",
+  "questions": [
+    {
+      "question": "Which Redis structure suits a priority queue ordered by score?",
+      "options": [
+        "List",
+        "Sorted set",
+        "Set",
+        "Hash"
+      ],
+      "correct": 1,
+      "explanation": "A sorted set orders members by score. A set only keeps unique items with no order, and a list keeps insertion order."
+    },
+    {
+      "question": "You store a user profile with fields name, email and country under one key. Which structure fits best?",
+      "options": [
+        "Hash",
+        "Stream",
+        "Sorted set",
+        "Geospatial index"
+      ],
+      "correct": 0,
+      "explanation": "A hash is an object of fields under one key. A stream is an append-only log, not an object."
+    },
+    {
+      "question": "What is the main benefit of Redis structures over storing everything as strings?",
+      "options": [
+        "Data is always durable",
+        "Keys never expire",
+        "Redis runs the operation, such as ranking, on the server",
+        "Reads need no memory"
+      ],
+      "correct": 2,
+      "explanation": "The structure gives server-side operations. It does not make data durable, and it still uses memory."
+    }
+  ]
+}

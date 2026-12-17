@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" role="img" aria-label="A client sends each request to the cluster main that owns the key, which copies to its secondary">
+<defs><marker id="redis-deployment-grey" class="head grey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="redis-deployment-blue" class="head blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="redis-deployment-amber" class="head amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="redis-deployment-green" class="head green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker><marker id="redis-deployment-red" class="head red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="box blue" x="8" y="70" width="80" height="46" rx="9"/><text class="t" x="48" y="90">Client</text><text class="small" x="48" y="107">key map</text>
+<rect class="box green" x="140" y="14" width="80" height="38" rx="9"/><text class="t" x="180" y="30">Main</text><text class="small" x="180" y="45">0–100</text>
+<rect class="box amber" x="250" y="14" width="80" height="38" rx="9"/><text class="t" x="290" y="30">Secondary</text><text class="small" x="290" y="45">0–100</text>
+<path class="ln grey" d="M220 33H248" marker-end="url(#redis-deployment-grey)"/>
+<path class="ln blue" d="M88 93L138 33" marker-end="url(#redis-deployment-blue)"/>
+<rect class="box green" x="140" y="74" width="80" height="38" rx="9"/><text class="t" x="180" y="90">Main</text><text class="small" x="180" y="105">101–200</text>
+<rect class="box amber" x="250" y="74" width="80" height="38" rx="9"/><text class="t" x="290" y="90">Secondary</text><text class="small" x="290" y="105">101–200</text>
+<path class="ln grey" d="M220 93H248" marker-end="url(#redis-deployment-grey)"/>
+<path class="ln blue" d="M88 93L138 93" marker-end="url(#redis-deployment-blue)"/>
+<rect class="box green" x="140" y="134" width="80" height="38" rx="9"/><text class="t" x="180" y="150">Main</text><text class="small" x="180" y="165">201–300</text>
+<rect class="box amber" x="250" y="134" width="80" height="38" rx="9"/><text class="t" x="290" y="150">Secondary</text><text class="small" x="290" y="165">201–300</text>
+<path class="ln grey" d="M220 153H248" marker-end="url(#redis-deployment-grey)"/>
+<path class="ln blue" d="M88 93L138 153" marker-end="url(#redis-deployment-blue)"/>
+<circle class="dot blue" cx="48" cy="56" r="10"/><text class="n" x="48" y="60">1</text>
+<circle class="dot blue" cx="113" cy="78" r="10"/><text class="n" x="113" y="82">2</text>
+<circle class="dot grey" cx="234" cy="12" r="10"/><text class="n" x="234" y="16">3</text>
+</svg>

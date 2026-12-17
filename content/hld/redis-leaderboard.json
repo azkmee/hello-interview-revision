@@ -1,0 +1,50 @@
+{
+  "id": "redis-leaderboard",
+  "topic": "Redis",
+  "title": "Redis for leaderboards",
+  "order": 5,
+  "added": "2026-12-16",
+  "points": [
+    "A leaderboard ranks players or items by a score.",
+    "Redis does this with a sorted set, which keeps members ordered by score.",
+    "Updating a score or reading the top entries is done by Redis, so the application does not sort the data itself."
+  ],
+  "trade": "A sorted set fits ranking and top-N reads that change often. Versus a database ORDER BY: Redis keeps the order up to date as scores change, so you do not re-sort each time, but the data sits in memory and is less durable than a database.",
+  "test": "A game has millions of players whose scores change every second, and the app shows the top 100. What do you use, and why not sort in the app?",
+  "answer": "A sorted set. Redis keeps members ordered by score, so the top entries are read directly instead of loading and sorting all players.",
+  "questions": [
+    {
+      "question": "Which Redis structure suits a leaderboard?",
+      "options": [
+        "Sorted set",
+        "Hash",
+        "List",
+        "Stream"
+      ],
+      "correct": 0,
+      "explanation": "A sorted set orders members by score. A hash has no ordering by value."
+    },
+    {
+      "question": "What is the advantage of a sorted set over sorting in the application?",
+      "options": [
+        "It is durable by default",
+        "Redis keeps the order as scores change",
+        "It needs no memory",
+        "It removes the database"
+      ],
+      "correct": 1,
+      "explanation": "The order is maintained in Redis. It is still in memory, so it is not a replacement for the database."
+    },
+    {
+      "question": "Where would a sorted set be a poor fit?",
+      "options": [
+        "Top 10 daily scores",
+        "Ranking products by sales",
+        "Storing a nested user profile",
+        "Showing top players"
+      ],
+      "correct": 2,
+      "explanation": "A profile is an object of fields, which suits a hash. The others are rankings."
+    }
+  ]
+}

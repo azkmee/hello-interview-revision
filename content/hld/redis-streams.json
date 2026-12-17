@@ -1,0 +1,51 @@
+{
+  "id": "redis-streams",
+  "topic": "Redis",
+  "title": "Redis streams for event sourcing",
+  "order": 7,
+  "added": "2026-12-16",
+  "points": [
+    "A Redis stream is an append-only log, and it can store event streams like a log.",
+    "It can be used for event sourcing, where state is built from the stream of events.",
+    "Memory is expensive and a stream has a length limit, so old events are not kept forever.",
+    "Because of this, a stream is not a durable long-term store of every event."
+  ],
+  "trade": "Use a stream for recent events that are consumed soon, and keep the permanent record in a durable store such as a database or a log built for retention. Versus pub/sub: a stream keeps the events in a log, while pub/sub does not keep them.",
+  "test": "You want every order event kept for years for audit. Is a Redis stream enough?",
+  "answer": "No. A stream lives in expensive memory and has a length limit, so old events are dropped. Keep the permanent record in a durable store.",
+  "questions": [
+    {
+      "question": "What is a Redis stream?",
+      "options": [
+        "A set of unique values",
+        "A cache eviction policy",
+        "An append-only log",
+        "A sorted ranking"
+      ],
+      "correct": 2,
+      "explanation": "A stream is an append-only log of events."
+    },
+    {
+      "question": "Why is a stream a poor home for years of events?",
+      "options": [
+        "Streams cannot be read twice",
+        "Memory is expensive and the length is limited",
+        "Streams have no order",
+        "Streams need a cluster"
+      ],
+      "correct": 1,
+      "explanation": "Old events are trimmed because of the cost and the limit."
+    },
+    {
+      "question": "How does a stream differ from pub/sub?",
+      "options": [
+        "A stream keeps the events in a log",
+        "A stream has no consumers",
+        "Pub/sub stores events forever",
+        "They are the same feature"
+      ],
+      "correct": 0,
+      "explanation": "Pub/sub passes a message on and does not keep it. A stream appends it to a log."
+    }
+  ]
+}

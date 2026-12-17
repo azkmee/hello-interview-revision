@@ -1,0 +1,56 @@
+{
+  "id": "redis-deployment",
+  "topic": "Redis",
+  "title": "Redis deployment: single node, replicated, cluster",
+  "order": 2,
+  "added": "2026-12-16",
+  "points": [
+    "A single node is one main instance. It is simple, and one node can handle about 100k writes per second.",
+    "A replicated setup adds a secondary that copies the main, so a copy of the data exists on another node.",
+    "A cluster splits the keys across several mains, each owning a range of slots, and each main has its own secondary.",
+    "The client retrieves a map of keys to nodes and sends each request straight to the main that owns the key."
+  ],
+  "trade": "Start with a single node while the data and writes fit on it, add replicas for a second copy, and move to a cluster only when one main cannot hold the data or take the writes. A cluster adds complexity: keys that must be used together have to land in the same slot (see hash tags). Versus replication alone: replicas copy the same data, while cluster shards split different data across mains.",
+  "steps": [
+    "The client retrieves the map of keys to nodes.",
+    "It sends the request to the main that owns the key.",
+    "The main copies the data to its secondary."
+  ],
+  "test": "One Redis main handles 30k writes per second and its data fits in memory. Do you need a cluster?",
+  "answer": "No. A single node handles about 100k writes per second, so it has room. Add a secondary if you want a copy on another node.",
+  "questions": [
+    {
+      "question": "What does a Redis cluster do that a replicated setup does not?",
+      "options": [
+        "Copies all data to a second node",
+        "Splits the keys across several mains",
+        "Removes the need for secondaries",
+        "Makes writes durable"
+      ],
+      "correct": 1,
+      "explanation": "Replication copies the same data. A cluster splits different keys across mains, each with its own secondary."
+    },
+    {
+      "question": "How does a client know which cluster node to ask for a key?",
+      "options": [
+        "It retrieves a map of keys to nodes",
+        "It asks every node in turn",
+        "A proxy always picks for it",
+        "The key is hashed by the secondary"
+      ],
+      "correct": 0,
+      "explanation": "The client gets the key-to-node map and talks directly to the owning main."
+    },
+    {
+      "question": "Writes are about 400k per second and one main takes about 100k. What fits?",
+      "options": [
+        "Add a secondary",
+        "Shorten the key names",
+        "Move to a single larger string",
+        "Shard across a cluster of mains"
+      ],
+      "correct": 3,
+      "explanation": "A secondary copies the same data and does not take writes. A cluster spreads the writes across mains."
+    }
+  ]
+}

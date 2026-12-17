@@ -1,0 +1,52 @@
+{
+  "id": "redis-cache",
+  "topic": "Redis",
+  "title": "Redis as a cache and hash tags",
+  "order": 3,
+  "added": "2026-12-16",
+  "points": [
+    "Redis is commonly used as a cache in front of a database.",
+    "In a cluster, different keys can live on different nodes, so related keys may be split across slots.",
+    "The recommendation is to save related keys with a shared hash tag, the part in curly braces, such as posts:{user:123} and likes:{user:123}.",
+    "The shared hash tag forces both keys into the same slot, so they stay on the same node and can be used together."
+  ],
+  "trade": "Use hash tags when keys must be read or changed together, such as with a multi-key operation. Do not tag everything with one value: all those keys go to one slot, which can create a hot node. Versus a plain key: it spreads evenly across nodes but gives no guarantee that related keys sit together.",
+  "code": "// recommended: save both keys with the same hash tag {user:123}\nredis.opsForValue().set(\"posts:{user:123}\", posts);\nredis.opsForValue().set(\"likes:{user:123}\", likes);",
+  "test": "In a Redis cluster you read posts:user:123 and likes:user:123 together, but they land on different nodes. What do you change?",
+  "answer": "Rename them with a shared hash tag, posts:{user:123} and likes:{user:123}. Only the part in braces is hashed, so both keys go to the same slot.",
+  "questions": [
+    {
+      "question": "What makes posts:{user:123} and likes:{user:123} live on the same node?",
+      "options": [
+        "Both are hashes",
+        "The shared tag in braces decides the slot",
+        "They are in the same list",
+        "Both have a TTL"
+      ],
+      "correct": 1,
+      "explanation": "Only the tagged part is used to pick the slot, so equal tags give the same slot."
+    },
+    {
+      "question": "Why not put the same hash tag on every key?",
+      "options": [
+        "Tags disable caching",
+        "Tagged keys cannot expire",
+        "Redis rejects more than one tagged key",
+        "All of them land in one slot, which can overload one node"
+      ],
+      "correct": 3,
+      "explanation": "Sharing a tag removes the spreading that a cluster gives, so one node takes the load."
+    },
+    {
+      "question": "When do you most need a hash tag?",
+      "options": [
+        "Reading one key at a time",
+        "When related keys must be used together in one operation",
+        "Storing a single string",
+        "Running a single node"
+      ],
+      "correct": 1,
+      "explanation": "Operations across several keys need them in one slot. A single node or single key has no such problem."
+    }
+  ]
+}
