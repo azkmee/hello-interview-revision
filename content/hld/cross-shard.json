@@ -1,0 +1,52 @@
+{
+  "id": "cross-shard",
+  "topic": "Partitioning",
+  "title": "Cross-shard queries",
+  "order": 3,
+  "added": "2026-12-17",
+  "points": [
+    "A cross-shard query is one that needs data from several shards.",
+    "If a query has to go through all shards, it becomes expensive.",
+    "One solution is to cache the result of such queries.",
+    "Another is to accept the hit if the query is rare.",
+    "A third is to keep the data that is needed together on the same shard."
+  ],
+  "trade": "Choose the fix by how often the query runs: cache the frequent ones, accept the cost of the rare ones, and keep data together when queries always need it side by side. Keeping data together is a design choice made when you pick the shard key. It is the same idea as hash tags in Redis, where related keys share a slot.",
+  "test": "A report query must read all 16 shards and slows the system. It runs once a month. A product page, which needs a user and their orders, also hits two shards on every view. What do you do for each?",
+  "answer": "Accept the cost of the rare monthly report. For the product page, keep a user's orders on the same shard as the user, and cache if it is still slow.",
+  "questions": [
+    {
+      "question": "What makes a cross-shard query expensive?",
+      "options": [
+        "It has to go through all the shards",
+        "It cannot use an index",
+        "It locks the whole table",
+        "It needs a hash function"
+      ],
+      "correct": 0,
+      "explanation": "The query is sent to every shard and the results combined."
+    },
+    {
+      "question": "A query goes across all shards only once a month. What is a reasonable approach?",
+      "options": [
+        "Re-shard by a new key",
+        "Accept the hit for the rare query",
+        "Move to vertical partitioning",
+        "Add a directory table"
+      ],
+      "correct": 1,
+      "explanation": "A rare query does not justify restructuring the data. Accepting the cost is one of the listed options."
+    },
+    {
+      "question": "Orders are always read together with their user. Which approach fits best?",
+      "options": [
+        "Cache every order forever",
+        "Hash orders by order id",
+        "Keep the user's orders on the same shard as the user",
+        "Send each request to all shards"
+      ],
+      "correct": 2,
+      "explanation": "Keeping needed data together avoids touching several shards at all. Caching only helps repeated reads."
+    }
+  ]
+}

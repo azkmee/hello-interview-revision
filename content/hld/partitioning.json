@@ -1,0 +1,50 @@
+{
+  "id": "partitioning",
+  "topic": "Partitioning",
+  "title": "Horizontal vs vertical partitioning",
+  "order": 1,
+  "added": "2026-12-17",
+  "points": [
+    "Horizontal partitioning splits a table by rows: every partition has the same columns but fewer rows.",
+    "Horizontal partitioning is also called sharding.",
+    "Vertical partitioning splits a table by columns: every partition has the same rows but only some of the columns."
+  ],
+  "trade": "Horizontal partitioning spreads the rows, so it is the way to handle a table that has too many rows for one machine. Vertical partitioning separates the columns into their own tables. Do not mix them up: horizontal cuts the table into slices of rows, vertical cuts it into groups of columns.",
+  "test": "A users table has 2 billion rows, each with the same columns. You split it so users 1–1M are on one database and 1M–2M on another. Which kind of partitioning is this?",
+  "answer": "Horizontal partitioning, or sharding. Each part keeps all the columns but holds fewer rows.",
+  "questions": [
+    {
+      "question": "Which description matches horizontal partitioning?",
+      "options": [
+        "Same rows, separate columns",
+        "Same columns, fewer rows in each part",
+        "One copy of the table on each server",
+        "Sorting the table by primary key"
+      ],
+      "correct": 1,
+      "explanation": "Horizontal partitioning keeps the columns and splits the rows. Same rows with separate columns is vertical."
+    },
+    {
+      "question": "Another name for horizontal partitioning is:",
+      "options": [
+        "Replication",
+        "Indexing",
+        "Sharding",
+        "Normalization"
+      ],
+      "correct": 2,
+      "explanation": "Sharding is horizontal partitioning. Replication copies the same data, it does not split it."
+    },
+    {
+      "question": "You move a user's rarely used profile columns into a separate table with the same user ids. What is this?",
+      "options": [
+        "Vertical partitioning",
+        "Horizontal partitioning",
+        "Hash based sharding",
+        "Range based sharding"
+      ],
+      "correct": 0,
+      "explanation": "The rows stay the same and the columns are separated, which is vertical partitioning."
+    }
+  ]
+}

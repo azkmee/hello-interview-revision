@@ -1,0 +1,53 @@
+{
+  "id": "sharding-strategies",
+  "topic": "Partitioning",
+  "title": "Sharding strategies: range, hash, directory",
+  "order": 2,
+  "added": "2026-12-17",
+  "points": [
+    "Range based sharding assigns each shard a range of keys, such as 1–1M on shard 1 and 1M–2M on shard 2.",
+    "Hash based sharding hashes the key and takes the modulus to find the shard.",
+    "With hash based sharding, if the number of shards increases, the modulus changes, so you need to plan how to migrate the data.",
+    "Directory based sharding uses a lookup table to determine where each key lives.",
+    "The lookup table adds a cost for every request, because the shard has to be looked up before the data can be read."
+  ],
+  "trade": "Pick range when keys map naturally to a range, hash when you want keys spread by the hash function, and directory when you want to decide the location of each key yourself. Range and hash need no lookup, since the key alone gives the shard. Hash makes adding shards a migration problem. Directory is the most flexible but pays a lookup cost each time.",
+  "code": "// hash based: shard index from the key\nint shard = Math.floorMod(userId.hashCode(), shardCount);",
+  "test": "You run 4 hash based shards with hash(key) % 4 and plan to grow to 5. What must you plan for, and which strategy avoids computing the shard?",
+  "answer": "Changing the modulus changes which shard keys map to, so data must be migrated. Directory based sharding looks up the location in a table instead, but pays a lookup cost.",
+  "questions": [
+    {
+      "question": "What must you plan for when a hash based sharded system adds shards?",
+      "options": [
+        "Rebuilding every index",
+        "Migrating data because the modulus changes",
+        "Switching to vertical partitioning",
+        "Dropping the lookup table"
+      ],
+      "correct": 1,
+      "explanation": "The shard is hash % N, so a new N changes where keys belong."
+    },
+    {
+      "question": "What is the cost of directory based sharding?",
+      "options": [
+        "It cannot split rows",
+        "It needs a hash function per column",
+        "Keys must be in numeric ranges",
+        "Every request needs a lookup to find the shard"
+      ],
+      "correct": 3,
+      "explanation": "The lookup table must be consulted to find the shard. That is the price of the flexibility."
+    },
+    {
+      "question": "Users 1–1M live on shard 1 and 1M–2M on shard 2. Which strategy is this?",
+      "options": [
+        "Range based",
+        "Hash based",
+        "Directory based",
+        "Vertical partitioning"
+      ],
+      "correct": 0,
+      "explanation": "The shard is chosen by the range the key falls in. Hash based would use the modulus of the hash."
+    }
+  ]
+}
